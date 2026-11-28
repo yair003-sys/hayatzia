@@ -39,11 +39,7 @@ export function StudioEditor() {
 
   // ── preview playback: a wall-clock playhead that drives one <video>, swapping src per segment ──
   useEffect(() => {
-    if (!playing) return
-    if (clips.length === 0) {
-      setPlaying(false)
-      return
-    }
+    if (!playing || clips.length === 0) return
     let raf = 0
     const anchorWall = performance.now()
     const anchorHead = head >= total ? 0 : head
@@ -259,12 +255,8 @@ function Timeline({
     window.addEventListener('pointerup', up)
   }
 
-  let acc = 0
-  const starts = clips.map((c) => {
-    const s = acc
-    acc += segDuration(c)
-    return s
-  })
+  // Cumulative start time of each clip on the timeline (pure — no reassigned closure variable).
+  const starts = clips.map((_, i) => clips.slice(0, i).reduce((n, c) => n + segDuration(c), 0))
 
   return (
     <div className="st-tl">
