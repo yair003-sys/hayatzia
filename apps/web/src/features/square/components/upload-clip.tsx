@@ -66,6 +66,9 @@ export function UploadClip({ meId, myTeamId, myNick, audience, teamShort, onStar
   const [caption, setCaption] = useState('')
   const [captions, setCaptions] = useState<ClipCaption[]>([])
   const [sel, setSel] = useState<number | null>(null)
+  // A caption is being dragged, and whether the finger is over the delete zone (drag-to-trash).
+  const [dragging, setDragging] = useState(false)
+  const [overTrash, setOverTrash] = useState(false)
   // Instagram-style text editor is open (keyboard up, big centered text). Separate from `sel` so a placed caption can
   // be dragged without the editor covering the screen; tapping it re-opens the editor.
   const [editing, setEditing] = useState(false)
@@ -111,7 +114,7 @@ export function UploadClip({ meId, myTeamId, myNick, audience, teamShort, onStar
   const addCaption = () => {
     if (captions.length >= MAX_CAPTIONS) return
     // Start in the visible middle of the clip (not behind the bottom controls); the fan drags it where they want.
-    setCaptions((cur) => [...cur, { text: '', style: 'classic', color: '#ffffff', x: 50, y: 42, size: 1.4 }])
+    setCaptions((cur) => [...cur, { text: '', style: 'classic', color: '#ffffff', x: 50, y: 42, size: 1 }])
     setSel(captions.length)
     setEditing(true)
     focusCap()
@@ -271,8 +274,24 @@ export function UploadClip({ meId, myTeamId, myNick, audience, teamShort, onStar
                 setEditing(true)
                 focusCap()
               }}
+              onDragChange={(d, over) => {
+                setDragging(d)
+                setOverTrash(over)
+              }}
+              onDelete={(i) => {
+                removeCaption(i)
+                setDragging(false)
+                setOverTrash(false)
+              }}
             />
           </div>
+
+          {dragging && (
+            <div className="sq-trash" data-over={overTrash} aria-hidden="true">
+              <span className="sq-trash-ico"><Trash2 className="size-6" aria-hidden="true" /></span>
+              <span className="sq-trash-lbl">גררו לכאן למחיקה</span>
+            </div>
+          )}
           <div className="sq-compose-top">
             <button type="button" aria-label={t('cancel')} onClick={close} className="sq-round">
               <X className="size-5" aria-hidden="true" />

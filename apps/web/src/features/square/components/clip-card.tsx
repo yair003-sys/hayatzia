@@ -5,10 +5,9 @@ import Link from 'next/link'
 import type { Route } from 'next'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { Eye, Flag, Heart, MessageCircle, Send, Share2, Trash2, Volume2, VolumeX, X } from 'lucide-react'
+import { Eye, Flag, Handshake, Heart, MessageCircle, Send, Share2, Trash2, Volume2, VolumeX, X } from 'lucide-react'
 import { teamById } from '@/features/teams/data'
 import { ReportBlock, ReportForm } from '@/features/safety/components/report-block'
-import { TeamScarf } from '@/features/teams/components/team-scarf'
 import { cn } from '@/lib/utils'
 import { shortCount, timeLeftHe, type Clip, type ClipComment } from '../schema'
 import { CaptionLayer } from './caption-layer'
@@ -279,9 +278,17 @@ export function ClipCard({ clip, meId, myTeamId, onRemoved, story }: Props) {
 
       <header className="absolute inset-x-3 top-16 flex items-center gap-2 text-white">
         <Link href={`/fans/${clip.user_id}`} className="flex items-center gap-2" aria-label={`צפייה בפרופיל של ${clip.nick}`}>
-          {team && <TeamScarf team={team} />}
-          <b className="text-sm drop-shadow">{clip.nick}</b>
-          <span className="text-xs text-white/70">{team?.short}</span>
+          <span
+            className="grid size-9 flex-none place-items-center rounded-full bg-black/55 text-sm font-extrabold text-white shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
+            style={{ boxShadow: `0 0 0 2px ${team?.bg ?? '#ffffff55'}, 0 2px 8px rgba(0,0,0,0.5)` }}
+            aria-hidden="true"
+          >
+            {clip.nick.slice(0, 1)}
+          </span>
+          <span className="flex flex-col leading-tight">
+            <b className="text-sm drop-shadow">{clip.nick}</b>
+            {team?.short && <span className="text-xs text-white/70">{team.short}</span>}
+          </span>
         </Link>
         {clip.once && <span className="rounded-full bg-black/50 px-2 py-0.5 text-[11px]">{t('onceBadge')}</span>}
         <span className="ms-auto rounded-full bg-black/40 px-2 py-0.5 text-[11px] text-white/80">{timeLeftHe(clip.expires_at, now)}</span>
@@ -310,8 +317,8 @@ export function ClipCard({ clip, meId, myTeamId, onRemoved, story }: Props) {
             onClick={() => toggle('respect')}
             className="flex flex-col items-center gap-0.5 text-xs font-bold disabled:opacity-60"
           >
-            <span className={cn('grid size-11 place-items-center rounded-full bg-black/35 text-xl backdrop-blur-sm transition-transform active:scale-90', respected && 'ring-2 ring-warn')}>
-              🤝
+            <span className={cn('grid size-11 place-items-center rounded-full bg-black/35 backdrop-blur-sm transition-transform active:scale-90', respected && 'ring-2 ring-[#c084fc]')}>
+              <Handshake className={cn('size-6', respected && 'text-[#c084fc]')} aria-hidden="true" />
             </span>
             {shortCount(respects)}
           </button>

@@ -21,6 +21,8 @@ export function CaptionLayer({
   onMove,
   onScale,
   onEdit,
+  onDragChange,
+  onDelete,
 }: {
   captions: ClipCaption[]
   selected?: number | null
@@ -28,6 +30,10 @@ export function CaptionLayer({
   onMove?: (i: number, x: number, y: number) => void
   onScale?: (i: number, size: number) => void
   onEdit?: (i: number) => void
+  /** Reports a one-finger drag so the editor can show the trash, and whether the finger is over it. */
+  onDragChange?: (dragging: boolean, overTrash: boolean) => void
+  /** The caption was dropped on the trash. */
+  onDelete?: (i: number) => void
 }) {
   const root = useRef<HTMLDivElement>(null)
   const editable = !!onMove
@@ -35,6 +41,7 @@ export function CaptionLayer({
   const pts = useRef(new Map<number, { x: number; y: number }>())
   const start = useRef({ x: 0, y: 0 })
   const moved = useRef(false)
+  const overTrash = useRef(false)
   const pinch = useRef<{ dist: number; size: number } | null>(null)
 
   const spread = () => {
@@ -80,6 +87,10 @@ export function CaptionLayer({
     const x = Math.max(4, Math.min(96, ((p.x - box.left) / box.width) * 100))
     const y = Math.max(6, Math.min(94, ((p.y - box.top) / box.height) * 100))
     onMove?.(i, Math.round(x), Math.round(y))
+    // Dragging into the bottom strip arms delete; the editor shows the trash and highlights it.
+    const over = (p.y - box.top) / box.height > 0.84
+    overTrash.current = over
+    onDragChange?.(true, over)
   }
 
   const up = (i: number) => (e: ReactPointerEvent) => {
@@ -91,8 +102,11 @@ export function CaptionLayer({
       if (rest) start.current = { x: rest.x, y: rest.y }
     }
     if (pts.current.size === 0) {
-      if (!moved.current) onEdit?.(i)
+      if (moved.current && overTrash.current) onDelete?.(i)
+      else if (!moved.current) onEdit?.(i)
       moved.current = false
+      overTrash.current = false
+      onDragChange?.(false, false)
     }
   }
 
