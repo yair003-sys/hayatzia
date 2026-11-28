@@ -14,7 +14,7 @@ insert into public.profiles (user_id, nick, team_id) values
 insert into public.api_teams (api_id, name) values (604, 'Maccabi Tel Aviv'), (4486, 'Hapoel Tel Aviv'), (4510, 'Ironi Kiryat Shmona');
 insert into public.fixtures (id, league_id, season, round, kickoff_at, status, home_api_id, away_api_id) values
   (1, 383, 2026, 'R1', now() + interval '10 minutes', 'NS', 604, 4486),   -- open (pre-match)
-  (2, 383, 2026, 'R1', now() + interval '2 hours', 'NS', 604, 4486),      -- not open yet
+  (2, 383, 2026, 'R1', now() + interval '3 days', 'NS', 604, 4486),       -- not open yet (room opens 2 days before)
   (3, 383, 2026, 'R1', now() - interval '3 hours', 'FT', 604, 4486);      -- closed
 
 select is(public.club_of_api(604), 'mta', 'API id maps to the club');

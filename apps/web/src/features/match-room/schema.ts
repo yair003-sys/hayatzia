@@ -1,8 +1,9 @@
 import { z } from 'zod'
 import { cursorSchema, sendMessageSchema } from '@/features/chat/schema'
 
-// Same timing as the database (match_room_open) and the legacy app.
-export const OPEN_BEFORE_MIN = 30
+// Same timing as the database function match_room_open. The room (live chat + predictions) opens two days before
+// kick-off (owner 2026-11-28), and still stays writable until 170 minutes after it.
+export const OPEN_BEFORE_MIN = 2880 // 48 hours
 export const MATCH_MIN = 110
 export const CLOSE_AFTER_MIN = 60
 
