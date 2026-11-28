@@ -7,6 +7,7 @@ import {
   Car,
   ChevronLeft,
   Clapperboard,
+  Crown as CrownIcon,
   Flame,
   Heart,
   Megaphone,
@@ -291,7 +292,9 @@ export async function WallPreview({ clubShort }: { clubShort: string }) {
           )}
           <span className="h2-feat-body">
             <span className="h2-feat-head">
-              <span className="h2-feat-av" aria-hidden="true">{post.official ? clubShort : (post.authorNick || 'א').slice(0, 1)}</span>
+              <span className="h2-feat-av" aria-hidden="true">
+                {post.official ? <CrownIcon className="size-4" /> : (post.authorNick || 'א').slice(0, 1)}
+              </span>
               <span className="h2-feat-id">
                 <b>{post.authorNick}{post.official && <BadgeCheck className="size-4 text-[color:var(--brand2)]" aria-label="רשמי" />}</b>
                 <time className="h2-feat-time" dateTime={post.createdAt}>{relTime(post.createdAt, clock())}</time>
