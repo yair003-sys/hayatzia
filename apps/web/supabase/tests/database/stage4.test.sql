@@ -13,7 +13,7 @@ insert into public.profiles (user_id, nick, team_id) values
 insert into public.api_teams (api_id, name) values (604, 'Maccabi Tel Aviv'), (4486, 'Hapoel Tel Aviv');
 insert into public.fixtures (id, league_id, season, round, kickoff_at, status, home_api_id, away_api_id, venue) values
   (51, 383, 2026, 'R1', now() - interval '20 minutes', '1H', 604, 4486, 'Bloomfield Stadium'),   -- live, known stadium
-  (52, 383, 2026, 'R1', now() + interval '3 hours', 'NS', 604, 4486, 'Bloomfield Stadium'),     -- not open yet
+  (52, 383, 2026, 'R1', now() + interval '3 days', 'NS', 604, 4486, 'Bloomfield Stadium'),      -- not open yet (room opens 2 days before)
   (53, 383, 2026, 'R1', now() - interval '2 hours', 'FT', 604, 4486, 'Bloomfield Stadium'),     -- finished, room still open
   (54, 383, 2026, 'R1', now() - interval '20 minutes', '1H', 604, 4486, 'Unknown Ground');      -- live, unknown stadium
 
