@@ -12,7 +12,8 @@ const fmt = (s: number) => {
 }
 
 export function StudioEditor() {
-  const [studio, dispatch] = useReducer(studioReducer, undefined, () => initStudio({ id: newId(), clips: [] }))
+  // A fixed project id at init (newId() calls crypto, which is rejected during prerender); clips get ids on the client.
+  const [studio, dispatch] = useReducer(studioReducer, undefined, () => initStudio({ id: 'draft', clips: [] }))
   const clips = studio.present.clips
   const total = totalDuration(clips)
 
