@@ -559,6 +559,13 @@
   /* playback progress bar */
   .sq-prog { position: absolute; inset-inline: 0; bottom: 0; z-index: 16; height: 3px; background: rgb(255 255 255 / 0.18); pointer-events: none; }
   .sq-prog-fill { display: block; height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, #9333ea, #c084fc); transition: transform 0.15s linear; }
+  /* Draggable scrubber: a tall invisible hit area holding the thin bar; it grows and shows a thumb while dragging. */
+  .sq-scrub { position: absolute; inset-inline: 0; bottom: 0; z-index: 18; height: 22px; touch-action: none; cursor: pointer; }
+  .sq-scrub .sq-prog { transition: height 0.12s; }
+  .sq-scrub[data-on] .sq-prog { height: 6px; }
+  .sq-scrub[data-on] .sq-prog-fill { transition: none; }
+  .sq-scrub-thumb { position: absolute; bottom: -4px; width: 13px; height: 13px; transform: translateX(-50%); border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgb(0 0 0 / 0.55); opacity: 0; transition: opacity 0.12s; pointer-events: none; }
+  .sq-scrub[data-on] .sq-scrub-thumb { opacity: 1; }
   .sq-tabs { display: flex; gap: 1.4rem; }
   .sq-tabs a { position: relative; padding-block: 0.35rem; color: rgb(255 255 255 / 0.6); font-size: 1rem; font-weight: 500; text-shadow: 0 1px 6px rgb(0 0 0 / 0.6); transition: color 0.2s; }
   .sq-tabs a[aria-current='page'] { color: #fff; font-weight: 600; }

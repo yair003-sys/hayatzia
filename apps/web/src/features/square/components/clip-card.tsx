@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, useTransition } from 'react'
+import { useEffect, useRef, useState, useTransition, type PointerEvent as ReactPointerEvent } from 'react'
 import Link from 'next/link'
 import type { Route } from 'next'
 import { useRouter } from 'next/navigation'
@@ -191,6 +191,46 @@ export function ClipCard({ clip, meId, myTeamId, onRemoved, story }: Props) {
   }, [url, clip.speed, clip.trim_start, clip.trim_end, story])
   const canRespect = rival && clip.audience === 'all'
 
+  // Scrub: the viewer can drag the progress bar to jump to any second (owner 2026-11-28). Dragging pauses the video,
+  // seeks within the trim window, and resumes on release if it was playing.
+  const scrubBar = useRef<HTMLDivElement>(null)
+  const [scrubbing, setScrubbing] = useState(false)
+  const wasPlaying = useRef(false)
+  const seekFromX = (clientX: number) => {
+    const v = media.current
+    const bar = scrubBar.current
+    if (!v || !bar) return
+    const r = bar.getBoundingClientRect()
+    const f = Math.min(1, Math.max(0, (clientX - r.left) / Math.max(1, r.width)))
+    const from = clip.trim_start || 0
+    const to = clip.trim_end ?? (v.duration || 1)
+    try {
+      v.currentTime = Math.min(to - 0.05, from + f * Math.max(0.1, to - from))
+    } catch {
+      /* not ready */
+    }
+    setProg(f)
+  }
+  const scrubDown = (e: ReactPointerEvent) => {
+    const v = media.current
+    if (!v) return
+    e.stopPropagation()
+    wasPlaying.current = !v.paused
+    v.pause()
+    setScrubbing(true)
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    seekFromX(e.clientX)
+  }
+  const scrubMove = (e: ReactPointerEvent) => {
+    if (scrubbing) seekFromX(e.clientX)
+  }
+  const scrubUp = () => {
+    if (!scrubbing) return
+    setScrubbing(false)
+    const v = media.current
+    if (v && wasPlaying.current) void v.play().catch(() => {})
+  }
+
   return (
     <article ref={card} className="relative h-full snap-start snap-always overflow-hidden bg-black" aria-label={t('postOf', { nick: clip.nick })}>
       {url ? (
@@ -269,8 +309,30 @@ export function ClipCard({ clip, meId, myTeamId, onRemoved, story }: Props) {
         </span>
       )}
 
-      {/* playback progress */}
-      {clip.kind === 'video' && url && !clip.uploading && (
+      {/* playback progress — drag to jump to any second */}
+      {clip.kind === 'video' && url && !clip.uploading && !story && (
+        <div
+          ref={scrubBar}
+          className="sq-scrub"
+          data-on={scrubbing || undefined}
+          onPointerDown={scrubDown}
+          onPointerMove={scrubMove}
+          onPointerUp={scrubUp}
+          onPointerCancel={scrubUp}
+          role="slider"
+          aria-label={t('seek')}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(prog * 100)}
+          tabIndex={0}
+        >
+          <span className="sq-prog" aria-hidden="true">
+            <span className="sq-prog-fill" style={{ transform: `scaleX(${prog})` }} />
+          </span>
+          <span className="sq-scrub-thumb" style={{ left: `${prog * 100}%` }} aria-hidden="true" />
+        </div>
+      )}
+      {clip.kind === 'video' && url && !clip.uploading && story && (
         <span className="sq-prog" aria-hidden="true">
           <span className="sq-prog-fill" style={{ transform: `scaleX(${prog})` }} />
         </span>
