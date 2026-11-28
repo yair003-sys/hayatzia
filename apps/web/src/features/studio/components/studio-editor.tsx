@@ -157,7 +157,7 @@ export function StudioEditor() {
             <button className="st-play" onClick={togglePlay} aria-label={playing ? 'השהה' : 'נגן'}>
               {playing ? <Pause className="size-7 fill-current" aria-hidden="true" /> : <Play className="size-7 fill-current" aria-hidden="true" />}
             </button>
-            <span className="st-time">{fmt(head)} / {fmt(total)}</span>
+            <span className="st-time" dir="ltr">{fmt(head)} / {fmt(total)}</span>
           </div>
         )}
       </div>
