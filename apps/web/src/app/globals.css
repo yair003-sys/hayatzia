@@ -1823,3 +1823,45 @@ body:has(.chat-dock) .app-main, .app-main :has(.chat-dock) { display: flex; flex
   .home2 .h2-camp-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--h2-gold), #f6d06b); }
   .home2 .h2-camp-nums { font-size: 0.8rem; color: var(--h2-mut); }
   .home2 .h2-camp-nums b { color: var(--h2-fg); font-weight: 800; }
+
+/* ===== ONEFAN Video Studio editor (owner 2026-11-28), stage 1b — full-screen overlay, scoped to .studio ===== */
+.studio{
+  position:fixed; inset:0; z-index:60; display:flex; flex-direction:column;
+  --sb:#9333ea; --sb2:#c084fc; --sbg:#08070b; --scard:#15121c; --selev:#20172b; --sline:#2a2033; --smut:#a9a1b2;
+  background:radial-gradient(120% 40% at 50% 0,#160f28 0,transparent 55%),var(--sbg); color:#fff;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.studio a{color:inherit}
+.studio .st-top{display:flex; align-items:center; gap:.6rem; padding:.6rem 12px; border-bottom:1px solid var(--sline)}
+.studio .st-title{flex:1; text-align:center; font-weight:800; font-size:1rem}
+.studio .st-top-end{display:flex; gap:.3rem}
+.studio .st-icon{display:grid; place-items:center; width:40px; height:40px; flex:none; border-radius:12px; color:#fff; background:transparent}
+.studio .st-icon:disabled{opacity:.3}
+.studio .st-icon:not(:disabled):active{background:rgb(255 255 255/.07)}
+
+.studio .st-stage{flex:1; min-height:0; display:grid; place-items:center; padding:12px}
+.studio .st-screen{position:relative; height:100%; aspect-ratio:9/16; max-width:100%; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 20px 50px -24px #000}
+.studio .st-media{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000}
+.studio .st-play{position:absolute; inset:0; margin:auto; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; color:#fff; background:rgb(147 51 234/.5); backdrop-filter:blur(4px); border:1px solid rgb(255 255 255/.25)}
+.studio .st-time{position:absolute; bottom:10px; inset-inline-start:12px; font-size:.78rem; font-weight:700; color:#fff; text-shadow:0 1px 3px #000; font-variant-numeric:tabular-nums}
+.studio .st-empty{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; width:min(78%,300px); aspect-ratio:9/16; border-radius:18px; border:2px dashed #4a2d78; background:var(--scard); color:#fff}
+.studio .st-empty b{font-size:1rem; font-weight:800} .studio .st-empty span{font-size:.8rem; color:var(--smut)} .studio .st-empty svg{color:var(--sb2)}
+
+.studio .st-toolbar{display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; padding:.5rem 12px}
+.studio .st-tool{display:flex; flex-direction:column; align-items:center; gap:4px; padding:.55rem .3rem; border-radius:13px; background:var(--scard); border:1px solid var(--sline); color:#fff; font-size:.72rem; font-weight:700}
+.studio .st-tool svg{color:var(--sb2)} .studio .st-tool:disabled{opacity:.35} .studio .st-tool:disabled svg{color:var(--smut)}
+
+.studio .st-tl{padding:.3rem 12px 1rem}
+.studio .st-tl-track{position:relative; display:flex; gap:3px; height:64px; touch-action:none}
+.studio .st-clip{position:relative; min-width:26px; height:100%; border-radius:9px; overflow:hidden; border:1px solid var(--sline); background:#12101a; flex:none}
+.studio .st-clip-on{border-color:var(--sb2); box-shadow:0 0 0 1px var(--sb2)}
+.studio .st-thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.studio .st-clip-dur{position:absolute; bottom:2px; inset-inline-start:4px; font-size:.58rem; font-weight:700; color:#fff; text-shadow:0 1px 2px #000; font-variant-numeric:tabular-nums}
+.studio .st-handle{position:absolute; top:0; bottom:0; width:16px; background:var(--sb2); cursor:ew-resize; touch-action:none; display:flex; align-items:center; justify-content:center}
+.studio .st-handle::before{content:""; width:3px; height:40%; border-radius:2px; background:#1a1125}
+.studio .st-handle-in{inset-inline-start:0; border-radius:9px 0 0 9px}
+.studio .st-handle-out{inset-inline-end:0; border-radius:0 9px 9px 0}
+.studio .st-playhead{position:absolute; top:-3px; bottom:-3px; width:2px; background:#fff; box-shadow:0 0 6px #fff; pointer-events:none}
+.studio .st-reorder{display:flex; gap:.5rem; justify-content:center; margin-top:.6rem}
+.studio .st-mini{padding:5px 14px; border-radius:999px; background:var(--selev); color:var(--sb2); font-size:.78rem; font-weight:800}
+.studio .st-mini:disabled{opacity:.35; color:var(--smut)}
