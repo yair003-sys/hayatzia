@@ -20,6 +20,11 @@ export const createProfileSchema = z.object({
   accept: z.literal(true, { error: 'צריך לאשר את תנאי השימוש ומדיניות הפרטיות' }),
   /** Where to continue after sign-up (a scanned QR card); checked by safeNext on the server. */
   next: z.string().max(200).optional(),
+  /** Optional avatar already uploaded to the fan's own folder in the `avatars` bucket; set on the row at insert. */
+  avatarPath: z.string().max(200).nullable().optional(),
+  /** The premium onboarding flow continues to interests/notifications in the browser, so it asks the server not to
+   *  redirect and returns ok + the destination instead. Absent (the default) keeps the server-side redirect. */
+  stay: z.boolean().optional(),
 })
 
 export type CreateProfileInput = z.infer<typeof createProfileSchema>

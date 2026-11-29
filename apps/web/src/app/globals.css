@@ -1836,3 +1836,183 @@ body:has(.chat-dock) .app-main, .app-main :has(.chat-dock) { display: flex; flex
   .home2 .h2-camp-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--h2-gold), #f6d06b); }
   .home2 .h2-camp-nums { font-size: 0.8rem; color: var(--h2-mut); }
   .home2 .h2-camp-nums b { color: var(--h2-fg); font-weight: 800; }
+
+/* ---------- Premium onboarding (owner spec, 2026-11-29): welcome / intro / auth ---------- */
+.onb {
+  --onb-bg: #08060d; --onb-card: #151020; --onb-input: #181321;
+  --onb-brand: #a020f0; --onb-brand-l: #c04bff; --onb-brand-d: #7020c8;
+  --onb-fg: #ffffff; --onb-fg2: #a8a2b3; --onb-fg3: #716b80; --onb-line: #30243e;
+  --onb-err: #ff4d67; --onb-ok: #34d399;
+  --onb-grad: linear-gradient(110deg, #a72bf5 0%, #8b20de 50%, #7020c8 100%);
+  --onb-glow: 0 0 20px rgb(160 32 240 / 0.20), 0 0 40px rgb(160 32 240 / 0.08);
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column;
+  background: var(--onb-bg); color: var(--onb-fg); overflow: hidden; isolation: isolate;
+}
+.onb *, .onb *::before, .onb *::after { box-sizing: border-box; }
+/* stadium backdrop (placeholder gradient until a real night-stadium image is added) */
+.onb-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(120% 68% at 50% 6%, rgb(160 32 240 / 0.26), transparent 55%),
+    radial-gradient(95% 55% at 50% 110%, rgb(112 32 200 / 0.42), transparent 60%),
+    linear-gradient(180deg, #08060d 0%, #0d0916 45%, #120a1e 76%, #08060d 100%); }
+/* Hero screens (welcome, success) carry a real night-stadium photo under the dark gradient. */
+.onb[data-photo='true'] .onb-bg {
+  background:
+    linear-gradient(180deg, #08060d 0%, rgba(8, 6, 13, 0.9) 22%, rgba(8, 6, 13, 0.28) 52%, rgba(8, 6, 13, 0.74) 82%, #08060d 100%),
+    url('/onboarding/stadium.webp') center 62% / cover no-repeat, #08060d; }
+.onb-frame { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; min-height: 0;
+  width: 100%; max-width: 440px; margin-inline: auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 22px) 24px calc(env(safe-area-inset-bottom, 0px) + 24px); }
+.onb-screen { display: flex; flex-direction: column; flex: 1; min-height: 0; animation: onb-in 0.4s both; }
+@keyframes onb-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.onb-grow { flex: 1 1 auto; min-height: 12px; }
+
+.onb-logo { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.onb-crown { color: var(--onb-brand-l); filter: drop-shadow(0 0 10px rgb(192 75 255 / 0.55)); }
+.onb-word { font-weight: 900; font-size: 34px; letter-spacing: -0.01em; font-style: italic; line-height: 1; }
+.onb-word b { color: #fff; font-weight: 900; }
+.onb-word i { color: var(--onb-brand-l); font-style: inherit; }
+.onb-tag { font-size: 16px; color: var(--onb-fg); opacity: 0.92; text-align: center; margin: 2px 0 0; }
+
+.onb-title { font-weight: 800; font-size: 27px; line-height: 1.25; text-wrap: balance; margin: 0; }
+.onb-title i { color: var(--onb-brand-l); font-style: normal; }
+.onb-sub { color: var(--onb-fg2); font-size: 15px; line-height: 1.5; margin: 8px 0 0; }
+
+.onb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  min-height: 56px; border-radius: 16px; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 16px;
+  color: #fff; background: var(--onb-grad); box-shadow: var(--onb-glow); transition: transform 0.12s ease, opacity 0.12s ease; }
+.onb-btn:active { transform: scale(0.98); }
+.onb-btn:disabled { opacity: 0.5; cursor: default; }
+.onb-link { background: none; border: 0; color: var(--onb-fg2); font: inherit; font-size: 14px; cursor: pointer; padding: 4px; }
+.onb-link b { color: var(--onb-brand-l); font-weight: 700; }
+
+.onb-dots { display: flex; gap: 6px; justify-content: center; }
+.onb-dots i { width: 7px; height: 7px; border-radius: 999px; background: rgb(255 255 255 / 0.18); transition: all 0.25s; }
+.onb-dots i[data-on='true'] { width: 20px; background: var(--onb-brand-l); }
+
+.onb-feats { display: flex; flex-direction: column; gap: 10px; }
+.onb-feat { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 14px;
+  border-radius: 14px; background: var(--onb-card); border: 1px solid var(--onb-line); text-align: start; }
+.onb-feat-ic { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 12px;
+  background: rgb(160 32 240 / 0.14); color: var(--onb-brand-l); }
+.onb-feat-tx { min-width: 0; line-height: 1.3; }
+.onb-feat-tx b { display: block; font-size: 16px; font-weight: 700; }
+.onb-feat-tx span { font-size: 13.5px; color: var(--onb-fg2); }
+
+.onb-auth { display: flex; flex-direction: column; gap: 12px; }
+.onb-or { display: flex; align-items: center; gap: 12px; color: var(--onb-fg3); font-size: 13px; }
+.onb-or::before, .onb-or::after { content: ''; height: 1px; flex: 1; background: var(--onb-line); }
+.onb-legal { text-align: center; }
+.onb-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; background: none; border: 0;
+  color: var(--onb-fg2); font: inherit; font-size: 14px; cursor: pointer; padding: 4px; margin-bottom: 4px; }
+@media (prefers-reduced-motion: reduce) { .onb-screen { animation: none; } .onb-btn:active { transform: none; } }
+
+/* onboarding stage B: profile + team */
+.onb-head { font-weight: 800; font-size: 23px; line-height: 1.3; margin: 0; text-wrap: balance; }
+.onb-avatar { position: relative; width: 112px; height: 112px; margin-inline: auto; border-radius: 50%;
+  display: grid; place-items: center; color: var(--onb-brand-l); overflow: visible;
+  background: radial-gradient(120% 120% at 30% 20%, #2a2140, #171022 70%);
+  border: 1px solid var(--onb-line); box-shadow: var(--onb-glow); }
+.onb-avatar > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.onb-avatar-cam { position: absolute; bottom: 0; inset-inline-end: 0; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; border: 3px solid var(--onb-bg); cursor: pointer; color: #fff; background: var(--onb-grad); }
+.onb-label { display: block; font-size: 13px; color: var(--onb-fg2); margin: 0 0 8px; }
+.onb-field { width: 100%; min-height: 54px; border-radius: 13px; border: 1px solid var(--onb-line);
+  background: var(--onb-input); color: #fff; font: inherit; font-size: 16px; padding-inline: 16px; }
+.onb-field::placeholder { color: var(--onb-fg3); }
+.onb-field:focus { outline: none; border-color: var(--onb-brand); box-shadow: 0 0 0 3px rgb(160 32 240 / 0.18); }
+.onb-search { position: relative; }
+.onb-search > svg { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); color: var(--onb-fg3); pointer-events: none; }
+.onb-search .onb-field { padding-inline-start: 44px; min-height: 50px; }
+.onb-teams { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; min-height: 0; flex: 1 1 auto;
+  padding: 2px; margin: 8px -2px 0; scrollbar-width: thin; }
+.onb-team { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px;
+  border-radius: 14px; background: var(--onb-card); border: 1px solid transparent; color: #fff; cursor: pointer;
+  text-align: start; transition: background 0.16s, border-color 0.16s, box-shadow 0.16s; }
+.onb-team[aria-checked='true'] { border-color: var(--onb-brand-l); box-shadow: var(--onb-glow);
+  background: linear-gradient(150deg, rgb(160 32 240 / 0.22), rgb(112 32 200 / 0.12)); }
+.onb-team-badge { width: 38px; height: 38px; flex: none; border-radius: 10px; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.12); }
+.onb-team-name { flex: 1; min-width: 0; font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.onb-radio { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2px solid var(--onb-line);
+  display: grid; place-items: center; color: #fff; }
+.onb-team[aria-checked='true'] .onb-radio { border-color: var(--onb-brand-l); background: var(--onb-brand); }
+.onb-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--onb-fg2); line-height: 1.45; cursor: pointer; }
+.onb-consent input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--onb-brand); flex: none; }
+.onb-consent a { color: var(--onb-brand-l); text-decoration: underline; }
+.onb-err { color: var(--onb-err); font-size: 14px; text-align: center; }
+
+/* onboarding progress bar + success */
+.onb-prog { display: flex; gap: 6px; }
+.onb-prog i { height: 4px; flex: 1; border-radius: 999px; background: rgb(255 255 255 / 0.14); transition: background 0.25s; }
+.onb-prog i[data-on='true'] { background: var(--onb-brand-l); box-shadow: 0 0 8px rgb(192 75 255 / 0.5); }
+.onb-done { text-align: center; }
+.onb-check { width: 104px; height: 104px; margin-inline: auto; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; background: var(--onb-grad); border: 3px solid rgb(192 75 255 / 0.5);
+  box-shadow: 0 0 0 8px rgb(160 32 240 / 0.12), 0 0 44px rgb(160 32 240 / 0.5); animation: onb-pop 0.45s both; }
+@keyframes onb-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .onb-check { animation: none; } }
+
+/* ===== onefan design system — light + dark, purple brand (owner spec, 2026-11-29) =====
+   Scoped to .ds so the existing dark-only screens are untouched; new screens (home first) opt in, and the rest
+   migrate in later stages. The theme state lives on <html data-theme>; light is the base, dark overrides below.
+   Club colour is NOT the general accent here (owner 29.11): --ds-primary is purple everywhere; club areas use the
+   separate --t-*/teamAccent tokens. */
+.ds {
+  color-scheme: light;
+  --ds-bg: #f8f7fc; --ds-bg-2: #f3f0fa; --ds-surface: #ffffff; --ds-elev: #ffffff;
+  --ds-input: #f5f3fa; --ds-selected: #f1e5ff; --ds-icon-bg: #f4e9ff; --ds-hover: #f0ebf8;
+  --ds-fg: #100b2b; --ds-fg-2: #5f5974; --ds-fg-3: #827b94; --ds-muted: #a39db0;
+  --ds-primary: #9200f5; --ds-primary-dark: #7600d8; --ds-primary-light: #b746ff; --ds-primary-glow: #c15aff;
+  --ds-primary-soft: #f1e5ff; --ds-on-primary: #ffffff; --ds-primary-rgb: 146 0 245;
+  --ds-border: #e3ddf2; --ds-border-input: #dcd5ea; --ds-border-active: #a020f0; --ds-divider: #eae6f1;
+  --ds-nav: #ffffff; --ds-nav-active: #f5eeff;
+  --ds-success: #22c55e; --ds-error: #ef4444; --ds-warning: #f59e0b; --ds-info: #3b82f6; --ds-live: #ff174d;
+  --ds-grad: linear-gradient(180deg, #b43cff 0%, #9500f5 48%, #7600d8 100%);
+  --ds-grad-icon: linear-gradient(145deg, #c15aff 0%, #9200f5 55%, #7600d8 100%);
+  --ds-card-shadow: 0 2px 4px rgb(35 15 75 / 0.03), 0 5px 12px rgb(75 35 130 / 0.07);
+  --ds-primary-shadow: 0 4px 10px rgb(146 0 245 / 0.2), 0 8px 20px rgb(146 0 245 / 0.12);
+  --radius-sm: 10px; --radius-md: 14px; --radius-lg: 18px; --radius-xl: 24px; --radius-full: 9999px;
+}
+.ds-dark-vars {
+  color-scheme: dark;
+  --ds-bg: #08060d; --ds-bg-2: #100c19; --ds-surface: #151020; --ds-elev: #1c1528;
+  --ds-input: #181321; --ds-selected: #241338; --ds-icon-bg: #26143c; --ds-hover: #21182f;
+  --ds-fg: #ffffff; --ds-fg-2: #a8a2b3; --ds-fg-3: #8d859d; --ds-muted: #716b80;
+  --ds-primary: #a020f0; --ds-primary-dark: #7020c8; --ds-primary-light: #b746ff; --ds-primary-glow: #c15aff;
+  --ds-primary-soft: #241338; --ds-on-primary: #ffffff; --ds-primary-rgb: 160 32 240;
+  --ds-border: #30243e; --ds-border-input: #3a2c49; --ds-border-active: #a020f0; --ds-divider: #241c30;
+  --ds-nav: #100c19; --ds-nav-active: #26143c;
+  --ds-success: #34d399; --ds-error: #ff4d67; --ds-warning: #fbbf24; --ds-info: #60a5fa; --ds-live: #ff174d;
+  --ds-card-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  --ds-primary-shadow: 0 0 20px rgb(160 32 240 / 0.2), 0 0 40px rgb(160 32 240 / 0.08);
+}
+/* System setting with no explicit choice → dark honours the device. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .ds { color-scheme: dark;
+  --ds-bg: #08060d; --ds-bg-2: #100c19; --ds-surface: #151020; --ds-elev: #1c1528;
+  --ds-input: #181321; --ds-selected: #241338; --ds-icon-bg: #26143c; --ds-hover: #21182f;
+  --ds-fg: #ffffff; --ds-fg-2: #a8a2b3; --ds-fg-3: #8d859d; --ds-muted: #716b80;
+  --ds-primary: #a020f0; --ds-primary-dark: #7020c8; --ds-primary-light: #b746ff; --ds-primary-glow: #c15aff;
+  --ds-primary-soft: #241338; --ds-on-primary: #ffffff; --ds-primary-rgb: 160 32 240;
+  --ds-border: #30243e; --ds-border-input: #3a2c49; --ds-border-active: #a020f0; --ds-divider: #241c30;
+  --ds-nav: #100c19; --ds-nav-active: #26143c;
+  --ds-success: #34d399; --ds-error: #ff4d67; --ds-warning: #fbbf24; --ds-info: #60a5fa; --ds-live: #ff174d;
+  --ds-card-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  --ds-primary-shadow: 0 0 20px rgb(160 32 240 / 0.2), 0 0 40px rgb(160 32 240 / 0.08); } }
+/* Explicit dark choice wins over a light device setting. */
+:root[data-theme='dark'] .ds { color-scheme: dark;
+  --ds-bg: #08060d; --ds-bg-2: #100c19; --ds-surface: #151020; --ds-elev: #1c1528;
+  --ds-input: #181321; --ds-selected: #241338; --ds-icon-bg: #26143c; --ds-hover: #21182f;
+  --ds-fg: #ffffff; --ds-fg-2: #a8a2b3; --ds-fg-3: #8d859d; --ds-muted: #716b80;
+  --ds-primary: #a020f0; --ds-primary-dark: #7020c8; --ds-primary-light: #b746ff; --ds-primary-glow: #c15aff;
+  --ds-primary-soft: #241338; --ds-on-primary: #ffffff; --ds-primary-rgb: 160 32 240;
+  --ds-border: #30243e; --ds-border-input: #3a2c49; --ds-border-active: #a020f0; --ds-divider: #241c30;
+  --ds-nav: #100c19; --ds-nav-active: #26143c;
+  --ds-success: #34d399; --ds-error: #ff4d67; --ds-warning: #fbbf24; --ds-info: #60a5fa; --ds-live: #ff174d;
+  --ds-card-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  --ds-primary-shadow: 0 0 20px rgb(160 32 240 / 0.2), 0 0 40px rgb(160 32 240 / 0.08); }
+.ds { background: var(--ds-bg); color: var(--ds-fg); }
+
+/* Theme toggle (light / dark / system) — reads --ds-* from its .ds ancestor. */
+.ds-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--radius-full); background: var(--ds-input); border: 1px solid var(--ds-border); }
+.ds-seg-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ds-fg-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.16s, color 0.16s; }
+.ds-seg-btn[aria-checked='true'] { background: var(--ds-surface); color: var(--ds-primary); box-shadow: var(--ds-card-shadow); }

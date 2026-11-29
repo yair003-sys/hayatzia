@@ -81,8 +81,15 @@ describe('createProfileAction: consent (terms, privacy) and birth date', () => {
   it('creates the profile with the birth date for the session user', async () => {
     await createProfileAction({ teamId: 'mta', nick: ' יאיר ', confirm: true, accept: true, birthDate: BIRTH })
     // The accepted terms version is recorded with the profile (the database refuses it without).
-    expect(s.inserts).toEqual([{ user_id: ME, team_id: 'mta', nick: 'יאיר', terms_version: '2026-10-15', birth_date: BIRTH }])
+    expect(s.inserts).toEqual([{ user_id: ME, team_id: 'mta', nick: 'יאיר', terms_version: '2026-10-15', birth_date: BIRTH, avatar_path: null }])
     expect(s.redirects).toEqual(['/stand'])
+  })
+
+  it('in stay mode returns ok + the destination and does not redirect (premium onboarding)', async () => {
+    const r = await createProfileAction({ teamId: 'mta', nick: 'יאיר', confirm: true, accept: true, birthDate: BIRTH, avatarPath: 'uid/a.jpg', stay: true })
+    expect(s.inserts).toEqual([{ user_id: ME, team_id: 'mta', nick: 'יאיר', terms_version: '2026-10-15', birth_date: BIRTH, avatar_path: 'uid/a.jpg' }])
+    expect(r.data).toEqual({ ok: true, next: '/stand' })
+    expect(s.redirects).toEqual([])
   })
 
   it('goes back to a scanned QR card after sign-up, and nowhere outside the app', async () => {
