@@ -2075,7 +2075,7 @@ body:has(.chat-dock) .app-main, .app-main :has(.chat-dock) { display: flex; flex
 .ds-camp-title { color: #fff; font-size: 16px; font-weight: 500; margin-top: 4px; opacity: 0.95; }
 .ds-camp-btn { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px;
   border-radius: 12px; background: var(--ds-grad); color: #fff; font-weight: 700; font-size: 14px; box-shadow: var(--ds-primary-shadow); }
-.ds-reels { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; scroll-snap-type: x mandatory; }
+.ds-reels { position: relative; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; scroll-snap-type: x mandatory; }
 .ds-reels::-webkit-scrollbar { display: none; }
 .ds-reel { position: relative; width: 112px; flex: none; aspect-ratio: 9 / 15; border-radius: var(--radius-md); overflow: hidden;
   border: 1px solid var(--ds-border); scroll-snap-align: start; text-decoration: none; background: var(--ds-elev); }
