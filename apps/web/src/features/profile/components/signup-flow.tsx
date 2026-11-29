@@ -11,16 +11,17 @@ import { createProfileAction } from '../server/actions'
 import { BirthDateFields } from './birth-date-fields'
 import { ClubCarousel } from './club-carousel'
 
-type Step = 'phone' | 'club' | 'confirm'
+type Step = 'club' | 'confirm'
 
 /**
- * Sign-up steps 2 and 3 (owner, 2026-10-13). Step 2, the phone check, is shown but not live yet: SMS is
- * switched on later, and then a verified phone becomes required (one phone = one fan). Step 3 picks the club
- * from a carousel (country row first; Israel only for now) and a nickname, then a final "for life" check.
+ * Sign-up step 2 (owner, 2026-10-13; phone step removed 2026-11-29 — Google-only for now, so the funnel is
+ * two steps. The PhoneSignIn component and its messages stay in the repo for when SMS is switched on and a
+ * verified phone becomes required). Picks the club from a carousel (country row first; Israel only for now)
+ * and a nickname, then a final "for life" check.
  */
 export function SignupFlow({ next }: { next?: string }) {
   const t = useTranslations('signup')
-  const [step, setStep] = useState<Step>('phone')
+  const [step, setStep] = useState<Step>('club')
   const [club, setClub] = useState(0)
   const [nick, setNick] = useState('')
   const [birthDate, setBirthDate] = useState('')
@@ -34,46 +35,11 @@ export function SignupFlow({ next }: { next?: string }) {
     result.validationErrors?.birthDate?._errors?.[0] ??
     result.validationErrors?.accept?._errors?.[0]
 
-  const back = (to: Step) => (
-    <button type="button" className="su-back" onClick={() => setStep(to)}>
-      {t('back')}
-    </button>
-  )
-
-  if (step === 'phone')
-    return (
-      <section className="su-step" key="phone">
-        <SignupHeader step={2} />
-        <div className="flex-1" />
-        <SignupKicker n="02">{t('phoneVerify')}</SignupKicker>
-        <h1 className="su-title">
-          {t('onePerFan')}
-          <span>{t('noDuplicates')}</span>
-        </h1>
-        <p className="su-lead">{t('smsNote')}</p>
-        <div className="mt-6 space-y-3">
-          <label className="su-field" data-off="true" dir="ltr">
-            <span className="cc">
-              +972
-            </span>
-            <input type="tel" inputMode="tel" placeholder="50-123-4567" disabled aria-label={t('phoneLabel')} />
-            <span className="su-soon">{t('soon')}</span>
-          </label>
-          <button type="button" className="su-btn su-btn-blue" disabled>
-            {t('sendCode')}
-          </button>
-          <button type="button" className="su-btn su-btn-ghost" onClick={() => setStep('club')}>
-            {t('phoneSoonContinue')}
-          </button>
-        </div>
-      </section>
-    )
-
   if (step === 'club')
     return (
       <section className="su-step" key="club">
-        <SignupHeader step={3} back={back('phone')} />
-        <SignupKicker n="03">{t('yourClub')}</SignupKicker>
+        <SignupHeader step={2} />
+        <SignupKicker n="02">{t('yourClub')}</SignupKicker>
         <h1 className="su-title su-title-sm">{t('pickOnce')}</h1>
 
         <div className="su-row">

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
-/** Top of every sign-up step: the wordmark (or a back button) and three step bars (Google, phone, club). */
-export function SignupHeader({ step, back }: { step: 1 | 2 | 3; back?: ReactNode }) {
+/** Top of every sign-up step: the wordmark (or a back button) and two step bars (Google, club). */
+export function SignupHeader({ step, back }: { step: 1 | 2; back?: ReactNode }) {
   return (
     <div className="su-head">
       {back ?? (
@@ -11,8 +11,8 @@ export function SignupHeader({ step, back }: { step: 1 | 2 | 3; back?: ReactNode
           onefan
         </span>
       )}
-      <span className="su-steps" role="img" aria-label={`שלב ${step} מתוך 3`}>
-        {[1, 2, 3].map((n) => (
+      <span className="su-steps" role="img" aria-label={`שלב ${step} מתוך 2`}>
+        {[1, 2].map((n) => (
           <i key={n} data-on={n <= step} />
         ))}
       </span>

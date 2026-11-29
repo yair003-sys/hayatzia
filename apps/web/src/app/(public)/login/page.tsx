@@ -10,7 +10,7 @@ import { supabaseConfig } from '@/lib/supabase/config'
 
 export const metadata: Metadata = { title: 'כניסה' }
 
-// Sign-up step 1 of 3 (owner, 2026-10-13): Google now; the phone check (step 2) prevents a second account.
+// Sign-up step 1 of 2 (owner, 2026-10-13; phone step removed 2026-11-29): Google only for now.
 export default function LoginPage() {
   const enabled = supabaseConfig() !== null
   return (
@@ -22,9 +22,9 @@ export default function LoginPage() {
       <SignupKicker n="01">כניסה</SignupKicker>
       <h1 className="su-title">
         אוהד אחד, חשבון אחד
-        <span>מאמתים פעם אחת. נשארים לתמיד.</span>
+        <span>נכנסים פעם אחת. נשארים לתמיד.</span>
       </h1>
-      <p className="su-lead">כדי לשמור על הקהילה אמיתית, כל אוהד נכנס עם Google ומאמת את מספר הטלפון שלו.</p>
+      <p className="su-lead">כדי לשמור על הקהילה אמיתית, כל אוהד נכנס עם חשבון Google.</p>
       <div className="mt-7 space-y-4">
         {enabled ? (
           <>
