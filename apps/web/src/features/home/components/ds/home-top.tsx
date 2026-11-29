@@ -76,7 +76,7 @@ export function DsUserRow({
           )}
         </span>
         <span className="ds-hey">
-          היי, {nick} 👋
+          <span className="ds-greet">היי, {nick} 👋</span>
           <span className="ds-points">נקודות {nf(points)}</span>
         </span>
       </Link>
