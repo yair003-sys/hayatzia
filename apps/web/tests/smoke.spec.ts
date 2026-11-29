@@ -23,17 +23,19 @@ for (const [path, title] of [
   })
 }
 
-test('first visit shows the intro once; skipping it remembers', async ({ page }) => {
+test('login funnel: welcome → intro → account (Google only)', async ({ page }) => {
   await page.goto('/login')
-  const intro = page.getByRole('dialog', { name: 'ברוכים הבאים ל-onefan' })
-  await expect(intro).toBeVisible()
-  await page.getByRole('button', { name: 'בוא נכיר' }).click()
-  await expect(page.getByRole('button', { name: 'הבא' })).toBeVisible()
-  await page.getByRole('button', { name: 'דלג' }).click()
-  await expect(intro).toBeHidden()
-  await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('אוהד אחד, חשבון אחד')
-  await expect(intro).toBeHidden()
+  // Screen 1 — welcome
+  await expect(page.getByText('הבית של האוהדים')).toBeVisible()
+  await page.getByRole('button', { name: 'בואו נתחיל' }).click()
+  // Screen 2 — intro with the four feature cards
+  await expect(page.getByText('יצירה וצריכת סרטונים קצרים.')).toBeVisible()
+  await page.getByRole('button', { name: 'המשך' }).click()
+  // Screen 3 — account; no phone or Apple provider, legal links present
+  await expect(page.getByRole('heading', { level: 1, name: 'יצירת חשבון' })).toBeVisible()
+  await expect(page.getByText('מספר טלפון')).toHaveCount(0)
+  await expect(page.getByText('Apple')).toHaveCount(0)
+  await expect(page.getByRole('navigation', { name: 'מידע משפטי' })).toBeVisible()
 })
 
 test('a tab URL loads directly and stays selected after refresh', async ({ page }) => {
