@@ -1855,6 +1855,11 @@ body:has(.chat-dock) .app-main, .app-main :has(.chat-dock) { display: flex; flex
     radial-gradient(120% 68% at 50% 6%, rgb(160 32 240 / 0.26), transparent 55%),
     radial-gradient(95% 55% at 50% 110%, rgb(112 32 200 / 0.42), transparent 60%),
     linear-gradient(180deg, #08060d 0%, #0d0916 45%, #120a1e 76%, #08060d 100%); }
+/* Hero screens (welcome, success) carry a real night-stadium photo under the dark gradient. */
+.onb[data-photo='true'] .onb-bg {
+  background:
+    linear-gradient(180deg, #08060d 0%, rgba(8, 6, 13, 0.9) 22%, rgba(8, 6, 13, 0.28) 52%, rgba(8, 6, 13, 0.74) 82%, #08060d 100%),
+    url('/onboarding/stadium.webp') center 62% / cover no-repeat, #08060d; }
 .onb-frame { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; min-height: 0;
   width: 100%; max-width: 440px; margin-inline: auto;
   padding: calc(env(safe-area-inset-top, 0px) + 22px) 24px calc(env(safe-area-inset-bottom, 0px) + 24px); }

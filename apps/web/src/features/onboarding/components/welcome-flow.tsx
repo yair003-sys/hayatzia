@@ -41,7 +41,7 @@ export function WelcomeFlow({ enabled }: { enabled: boolean }) {
   const [stage, setStage] = useState<Stage>('welcome')
 
   return (
-    <div className="onb" dir="rtl">
+    <div className="onb" data-photo="true" dir="rtl">
       <div className="onb-bg" aria-hidden="true" />
       <div className="onb-frame">
         {stage === 'welcome' ? (

@@ -90,7 +90,7 @@ export function OnboardingFlow({ next }: { next?: string }) {
   }
 
   return (
-    <div className="onb" dir="rtl">
+    <div className="onb" data-photo={step === 'success' ? 'true' : undefined} dir="rtl">
       <div className="onb-bg" aria-hidden="true" />
       <div className="onb-frame">
         {step === 'team' && (
