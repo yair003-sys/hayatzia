@@ -1951,3 +1951,68 @@ body:has(.chat-dock) .app-main, .app-main :has(.chat-dock) { display: flex; flex
   box-shadow: 0 0 0 8px rgb(160 32 240 / 0.12), 0 0 44px rgb(160 32 240 / 0.5); animation: onb-pop 0.45s both; }
 @keyframes onb-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .onb-check { animation: none; } }
+
+/* ===== onefan design system — light + dark, purple brand (owner spec, 2026-11-29) =====
+   Scoped to .ds so the existing dark-only screens are untouched; new screens (home first) opt in, and the rest
+   migrate in later stages. The theme state lives on <html data-theme>; light is the base, dark overrides below.
+   Club colour is NOT the general accent here (owner 29.11): --ds-primary is purple everywhere; club areas use the
+   separate --t-*/teamAccent tokens. */
+.ds {
+  color-scheme: light;
+  --ds-bg: #f8f7fc; --ds-bg-2: #f3f0fa; --ds-surface: #ffffff; --ds-elev: #ffffff;
+  --ds-input: #f5f3fa; --ds-selected: #f1e5ff; --ds-icon-bg: #f4e9ff; --ds-hover: #f0ebf8;
+  --ds-fg: #100b2b; --ds-fg-2: #5f5974; --ds-fg-3: #827b94; --ds-muted: #a39db0;
+  --ds-primary: #9200f5; --ds-primary-dark: #7600d8; --ds-primary-light: #b746ff; --ds-primary-glow: #c15aff;
+  --ds-primary-soft: #f1e5ff; --ds-on-primary: #ffffff; --ds-primary-rgb: 146 0 245;
+  --ds-border: #e3ddf2; --ds-border-input: #dcd5ea; --ds-border-active: #a020f0; --ds-divider: #eae6f1;
+  --ds-nav: #ffffff; --ds-nav-active: #f5eeff;
+  --ds-success: #22c55e; --ds-error: #ef4444; --ds-warning: #f59e0b; --ds-info: #3b82f6; --ds-live: #ff174d;
+  --ds-grad: linear-gradient(180deg, #b43cff 0%, #9500f5 48%, #7600d8 100%);
+  --ds-grad-icon: linear-gradient(145deg, #c15aff 0%, #9200f5 55%, #7600d8 100%);
+  --ds-card-shadow: 0 2px 4px rgb(35 15 75 / 0.03), 0 5px 12px rgb(75 35 130 / 0.07);
+  --ds-primary-shadow: 0 4px 10px rgb(146 0 245 / 0.2), 0 8px 20px rgb(146 0 245 / 0.12);
+  --radius-sm: 10px; --radius-md: 14px; --radius-lg: 18px; --radius-xl: 24px; --radius-full: 9999px;
+}
+.ds-dark-vars {
+  color-scheme: dark;
+  --ds-bg: #08060d; --ds-bg-2: #100c19; --ds-surface: #151020; --ds-elev: #1c1528;
+  --ds-input: #181321; --ds-selected: #241338; --ds-icon-bg: #26143c; --ds-hover: #21182f;
+  --ds-fg: #ffffff; --ds-fg-2: #a8a2b3; --ds-fg-3: #8d859d; --ds-muted: #716b80;
+  --ds-primary: #a020f0; --ds-primary-dark: #7020c8; --ds-primary-light: #b746ff; --ds-primary-glow: #c15aff;
+  --ds-primary-soft: #241338; --ds-on-primary: #ffffff; --ds-primary-rgb: 160 32 240;
+  --ds-border: #30243e; --ds-border-input: #3a2c49; --ds-border-active: #a020f0; --ds-divider: #241c30;
+  --ds-nav: #100c19; --ds-nav-active: #26143c;
+  --ds-success: #34d399; --ds-error: #ff4d67; --ds-warning: #fbbf24; --ds-info: #60a5fa; --ds-live: #ff174d;
+  --ds-card-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  --ds-primary-shadow: 0 0 20px rgb(160 32 240 / 0.2), 0 0 40px rgb(160 32 240 / 0.08);
+}
+/* System setting with no explicit choice → dark honours the device. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .ds { color-scheme: dark;
+  --ds-bg: #08060d; --ds-bg-2: #100c19; --ds-surface: #151020; --ds-elev: #1c1528;
+  --ds-input: #181321; --ds-selected: #241338; --ds-icon-bg: #26143c; --ds-hover: #21182f;
+  --ds-fg: #ffffff; --ds-fg-2: #a8a2b3; --ds-fg-3: #8d859d; --ds-muted: #716b80;
+  --ds-primary: #a020f0; --ds-primary-dark: #7020c8; --ds-primary-light: #b746ff; --ds-primary-glow: #c15aff;
+  --ds-primary-soft: #241338; --ds-on-primary: #ffffff; --ds-primary-rgb: 160 32 240;
+  --ds-border: #30243e; --ds-border-input: #3a2c49; --ds-border-active: #a020f0; --ds-divider: #241c30;
+  --ds-nav: #100c19; --ds-nav-active: #26143c;
+  --ds-success: #34d399; --ds-error: #ff4d67; --ds-warning: #fbbf24; --ds-info: #60a5fa; --ds-live: #ff174d;
+  --ds-card-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  --ds-primary-shadow: 0 0 20px rgb(160 32 240 / 0.2), 0 0 40px rgb(160 32 240 / 0.08); } }
+/* Explicit dark choice wins over a light device setting. */
+:root[data-theme='dark'] .ds { color-scheme: dark;
+  --ds-bg: #08060d; --ds-bg-2: #100c19; --ds-surface: #151020; --ds-elev: #1c1528;
+  --ds-input: #181321; --ds-selected: #241338; --ds-icon-bg: #26143c; --ds-hover: #21182f;
+  --ds-fg: #ffffff; --ds-fg-2: #a8a2b3; --ds-fg-3: #8d859d; --ds-muted: #716b80;
+  --ds-primary: #a020f0; --ds-primary-dark: #7020c8; --ds-primary-light: #b746ff; --ds-primary-glow: #c15aff;
+  --ds-primary-soft: #241338; --ds-on-primary: #ffffff; --ds-primary-rgb: 160 32 240;
+  --ds-border: #30243e; --ds-border-input: #3a2c49; --ds-border-active: #a020f0; --ds-divider: #241c30;
+  --ds-nav: #100c19; --ds-nav-active: #26143c;
+  --ds-success: #34d399; --ds-error: #ff4d67; --ds-warning: #fbbf24; --ds-info: #60a5fa; --ds-live: #ff174d;
+  --ds-card-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  --ds-primary-shadow: 0 0 20px rgb(160 32 240 / 0.2), 0 0 40px rgb(160 32 240 / 0.08); }
+.ds { background: var(--ds-bg); color: var(--ds-fg); }
+
+/* Theme toggle (light / dark / system) — reads --ds-* from its .ds ancestor. */
+.ds-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--radius-full); background: var(--ds-input); border: 1px solid var(--ds-border); }
+.ds-seg-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ds-fg-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.16s, color 0.16s; }
+.ds-seg-btn[aria-checked='true'] { background: var(--ds-surface); color: var(--ds-primary); box-shadow: var(--ds-card-shadow); }
