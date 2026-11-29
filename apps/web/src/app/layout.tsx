@@ -8,6 +8,7 @@ import { env } from '@/lib/env'
 import { DEFAULT_LOCALE, dirOf } from '@/i18n/config'
 import { IntlProvider } from '@/i18n/components/intl-provider'
 import { RegisterServiceWorker } from '@/features/pwa/register-sw'
+import { THEME_SCRIPT } from '@/features/theme/theme'
 import './globals.css'
 
 const heebo = Heebo({ subsets: ['hebrew', 'latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-heebo', display: 'swap' })
@@ -45,6 +46,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang={DEFAULT_LOCALE} dir={dirOf(DEFAULT_LOCALE)} className={`${heebo.variable} ${inter.variable} ${frank.variable}`}>
       <body className="min-h-dvh">
+        {/* Apply the stored light/dark choice before first paint (design system). No-op until a .ds screen renders. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <IntlProvider>
           <EnvBanner />
           {shouldShowEnvBanner(env.NEXT_PUBLIC_APP_ENV) && <OverflowGuard />}
