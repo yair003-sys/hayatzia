@@ -1,7 +1,7 @@
 import type { Metadata, Route } from 'next'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
-import { SignupFlow } from '@/features/profile/components/signup-flow'
+import { OnboardingFlow } from '@/features/onboarding/components/onboarding-flow'
 import { safeNext } from '@/features/auth/safe-next'
 import { getSessionProfile } from '@/features/profile/server/queries'
 import { LoadError } from '@/components/load-error'
@@ -28,5 +28,5 @@ async function OnboardingGate({ next }: { next?: string }) {
   if (s.status === 'error') return <LoadError />
   // Only a safe next (a scanned QR card) is carried through the sign-up.
   const back = safeNext(next, '')
-  return <SignupFlow next={back || undefined} />
+  return <OnboardingFlow next={back || undefined} />
 }

@@ -27,6 +27,7 @@ export const createProfileAction = actionClient.inputSchema(createProfileSchema)
     nick: parsedInput.nick,
     terms_version: TERMS_VERSION,
     birth_date: parsedInput.birthDate,
+    avatar_path: parsedInput.avatarPath ?? null,
   })
   if (error && error.code !== '23505') {
     const code = birthDateCode(error.message)
@@ -34,7 +35,10 @@ export const createProfileAction = actionClient.inputSchema(createProfileSchema)
     return { error: moderationHe(error.message) ?? 'השמירה נכשלה. נסה שוב' }
   }
   // A fan who signed up from a scanned QR code goes back to that card; anything else to the stand.
-  redirect(safeNext(parsedInput.next, '/stand') as Route)
+  const dest = safeNext(parsedInput.next, '/stand') as Route
+  // The premium onboarding flow keeps going (interests, notifications) in the browser, so it asks us to stay put.
+  if (parsedInput.stay) return { ok: true as const, next: dest }
+  redirect(dest)
 })
 
 /** The one-time prompt for fans who signed up before the birth date existed. Set once (the database refuses a change). */

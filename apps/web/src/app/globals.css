@@ -1901,3 +1901,48 @@ body:has(.chat-dock) .app-main, .app-main :has(.chat-dock) { display: flex; flex
 .onb-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; background: none; border: 0;
   color: var(--onb-fg2); font: inherit; font-size: 14px; cursor: pointer; padding: 4px; margin-bottom: 4px; }
 @media (prefers-reduced-motion: reduce) { .onb-screen { animation: none; } .onb-btn:active { transform: none; } }
+
+/* onboarding stage B: profile + team */
+.onb-head { font-weight: 800; font-size: 23px; line-height: 1.3; margin: 0; text-wrap: balance; }
+.onb-avatar { position: relative; width: 112px; height: 112px; margin-inline: auto; border-radius: 50%;
+  display: grid; place-items: center; color: var(--onb-brand-l); overflow: visible;
+  background: radial-gradient(120% 120% at 30% 20%, #2a2140, #171022 70%);
+  border: 1px solid var(--onb-line); box-shadow: var(--onb-glow); }
+.onb-avatar > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.onb-avatar-cam { position: absolute; bottom: 0; inset-inline-end: 0; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; border: 3px solid var(--onb-bg); cursor: pointer; color: #fff; background: var(--onb-grad); }
+.onb-label { display: block; font-size: 13px; color: var(--onb-fg2); margin: 0 0 8px; }
+.onb-field { width: 100%; min-height: 54px; border-radius: 13px; border: 1px solid var(--onb-line);
+  background: var(--onb-input); color: #fff; font: inherit; font-size: 16px; padding-inline: 16px; }
+.onb-field::placeholder { color: var(--onb-fg3); }
+.onb-field:focus { outline: none; border-color: var(--onb-brand); box-shadow: 0 0 0 3px rgb(160 32 240 / 0.18); }
+.onb-search { position: relative; }
+.onb-search > svg { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); color: var(--onb-fg3); pointer-events: none; }
+.onb-search .onb-field { padding-inline-start: 44px; min-height: 50px; }
+.onb-teams { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; min-height: 0; flex: 1 1 auto;
+  padding: 2px; margin: 8px -2px 0; scrollbar-width: thin; }
+.onb-team { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px;
+  border-radius: 14px; background: var(--onb-card); border: 1px solid transparent; color: #fff; cursor: pointer;
+  text-align: start; transition: background 0.16s, border-color 0.16s, box-shadow 0.16s; }
+.onb-team[aria-checked='true'] { border-color: var(--onb-brand-l); box-shadow: var(--onb-glow);
+  background: linear-gradient(150deg, rgb(160 32 240 / 0.22), rgb(112 32 200 / 0.12)); }
+.onb-team-badge { width: 38px; height: 38px; flex: none; border-radius: 10px; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.12); }
+.onb-team-name { flex: 1; min-width: 0; font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.onb-radio { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2px solid var(--onb-line);
+  display: grid; place-items: center; color: #fff; }
+.onb-team[aria-checked='true'] .onb-radio { border-color: var(--onb-brand-l); background: var(--onb-brand); }
+.onb-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--onb-fg2); line-height: 1.45; cursor: pointer; }
+.onb-consent input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--onb-brand); flex: none; }
+.onb-consent a { color: var(--onb-brand-l); text-decoration: underline; }
+.onb-err { color: var(--onb-err); font-size: 14px; text-align: center; }
+
+/* onboarding progress bar + success */
+.onb-prog { display: flex; gap: 6px; }
+.onb-prog i { height: 4px; flex: 1; border-radius: 999px; background: rgb(255 255 255 / 0.14); transition: background 0.25s; }
+.onb-prog i[data-on='true'] { background: var(--onb-brand-l); box-shadow: 0 0 8px rgb(192 75 255 / 0.5); }
+.onb-done { text-align: center; }
+.onb-check { width: 104px; height: 104px; margin-inline: auto; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; background: var(--onb-grad); border: 3px solid rgb(192 75 255 / 0.5);
+  box-shadow: 0 0 0 8px rgb(160 32 240 / 0.12), 0 0 44px rgb(160 32 240 / 0.5); animation: onb-pop 0.45s both; }
+@keyframes onb-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .onb-check { animation: none; } }
