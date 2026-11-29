@@ -2033,25 +2033,30 @@ body:has(.chat-dock) .app-main, .app-main :has(.chat-dock) { display: flex; flex
 .ds-seg-btn[aria-checked='true'] { background: var(--ds-surface); color: var(--ds-primary); box-shadow: var(--ds-card-shadow); }
 
 /* ===== new home (owner spec, 2026-11-29): .ds tokens, light + dark ===== */
-.ds-home { min-height: 100dvh; padding: 0 0 var(--tabbar-space); }
+/* The app shell already pads 1rem each side and a tab-bar space at the bottom; cancel the sides so the home owns its
+   own 16px gutter edge-to-edge, and let the shell's bottom padding stand alone (the legacy region drops its own). */
+.ds-home { margin-inline: -1rem; }
+.ds-home .home2 { margin-inline: 0; }
+.ds-home .home2 .h2-main { padding-bottom: 0; }
 .ds-home-main { padding: 0 16px; display: flex; flex-direction: column; gap: 22px; }
-.ds-hdr { display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 12px; }
+.ds-hdr { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: calc(0.3rem + env(safe-area-inset-top, 0px)) 12px 0; }
 .ds-hbtn { width: 42px; height: 42px; display: grid; place-items: center; color: var(--ds-fg); flex: none; }
 .ds-logo { display: flex; flex-direction: column; align-items: center; gap: 1px; text-decoration: none; }
 .ds-logo b { font-weight: 900; font-size: 20px; font-style: italic; line-height: 1; color: var(--ds-fg); }
 .ds-logo b span { color: var(--ds-primary-light); }
 .ds-crown { color: var(--ds-primary-light); }
-.ds-urow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 16px 0; }
-.ds-user { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.ds-urow { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 6px 16px 0; }
+.ds-user { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; text-decoration: none; color: inherit; }
 .ds-ava { width: 44px; height: 44px; border-radius: 50%; flex: none; overflow: hidden; display: grid; place-items: center;
   background: var(--ds-grad-icon); color: #fff; box-shadow: 0 0 0 2px var(--ds-primary); }
 .ds-ava img { width: 100%; height: 100%; object-fit: cover; }
 .ds-ava-fallback { font-weight: 800; font-size: 18px; }
-.ds-hey { display: flex; flex-direction: column; font-size: 16px; font-weight: 700; line-height: 1.2; min-width: 0; }
+.ds-hey { display: flex; flex-direction: column; font-size: 16px; font-weight: 700; line-height: 1.25; min-width: 0; }
+.ds-greet { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .ds-points { font-size: 12px; font-weight: 600; color: var(--ds-primary); }
 .ds-team { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; flex: none;
   border-radius: var(--radius-full); background: var(--ds-bg-2); border: 1px solid var(--ds-border); color: var(--ds-fg);
-  font-size: 15px; font-weight: 700; text-decoration: none; max-width: 48%; min-width: 0; overflow: hidden; white-space: nowrap; }
+  font-size: 14px; font-weight: 700; text-decoration: none; max-width: 44%; min-width: 0; overflow: hidden; white-space: nowrap; }
 .ds-team .ds-crest { width: 28px; height: 28px; }
 .ds-crest { border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.2); }
 .ds-qa { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 18px 16px 0; }
