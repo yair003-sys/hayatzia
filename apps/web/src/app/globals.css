@@ -2011,8 +2011,75 @@ body:has(.chat-dock) .app-main, .app-main :has(.chat-dock) { display: flex; flex
   --ds-card-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
   --ds-primary-shadow: 0 0 20px rgb(160 32 240 / 0.2), 0 0 40px rgb(160 32 240 / 0.08); }
 .ds { background: var(--ds-bg); color: var(--ds-fg); }
+/* Until the whole app supports light mode, .ds defaults to DARK everywhere except an explicit light choice, so a
+   mixed new-top/legacy-bottom home stays consistent. (Later: switch the default to the device via prefers-color-scheme.) */
+:root:not([data-theme='light']) .ds {
+  color-scheme: dark;
+  --ds-bg: #08060d; --ds-bg-2: #100c19; --ds-surface: #151020; --ds-elev: #1c1528;
+  --ds-input: #181321; --ds-selected: #241338; --ds-icon-bg: #26143c; --ds-hover: #21182f;
+  --ds-fg: #ffffff; --ds-fg-2: #a8a2b3; --ds-fg-3: #8d859d; --ds-muted: #716b80;
+  --ds-primary: #a020f0; --ds-primary-dark: #7020c8; --ds-primary-light: #b746ff; --ds-primary-glow: #c15aff;
+  --ds-primary-soft: #241338; --ds-on-primary: #ffffff; --ds-primary-rgb: 160 32 240;
+  --ds-border: #30243e; --ds-border-input: #3a2c49; --ds-border-active: #a020f0; --ds-divider: #241c30;
+  --ds-nav: #100c19; --ds-nav-active: #26143c;
+  --ds-success: #34d399; --ds-error: #ff4d67; --ds-warning: #fbbf24; --ds-info: #60a5fa; --ds-live: #ff174d;
+  --ds-card-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  --ds-primary-shadow: 0 0 20px rgb(160 32 240 / 0.2), 0 0 40px rgb(160 32 240 / 0.08);
+}
 
 /* Theme toggle (light / dark / system) — reads --ds-* from its .ds ancestor. */
 .ds-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--radius-full); background: var(--ds-input); border: 1px solid var(--ds-border); }
 .ds-seg-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ds-fg-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.16s, color 0.16s; }
 .ds-seg-btn[aria-checked='true'] { background: var(--ds-surface); color: var(--ds-primary); box-shadow: var(--ds-card-shadow); }
+
+/* ===== new home (owner spec, 2026-11-29): .ds tokens, light + dark ===== */
+.ds-home { min-height: 100dvh; padding: 0 0 var(--tabbar-space); }
+.ds-home-main { padding: 0 16px; display: flex; flex-direction: column; gap: 22px; }
+.ds-hdr { display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 12px; }
+.ds-hbtn { width: 42px; height: 42px; display: grid; place-items: center; color: var(--ds-fg); flex: none; }
+.ds-logo { display: flex; flex-direction: column; align-items: center; gap: 1px; text-decoration: none; }
+.ds-logo b { font-weight: 900; font-size: 20px; font-style: italic; line-height: 1; color: var(--ds-fg); }
+.ds-logo b span { color: var(--ds-primary-light); }
+.ds-crown { color: var(--ds-primary-light); }
+.ds-urow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 16px 0; }
+.ds-user { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.ds-ava { width: 44px; height: 44px; border-radius: 50%; flex: none; overflow: hidden; display: grid; place-items: center;
+  background: var(--ds-grad-icon); color: #fff; box-shadow: 0 0 0 2px var(--ds-primary); }
+.ds-ava img { width: 100%; height: 100%; object-fit: cover; }
+.ds-ava-fallback { font-weight: 800; font-size: 18px; }
+.ds-hey { display: flex; flex-direction: column; font-size: 16px; font-weight: 700; line-height: 1.2; min-width: 0; }
+.ds-points { font-size: 12px; font-weight: 600; color: var(--ds-primary); }
+.ds-team { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; flex: none;
+  border-radius: var(--radius-full); background: var(--ds-bg-2); border: 1px solid var(--ds-border); color: var(--ds-fg);
+  font-size: 15px; font-weight: 700; text-decoration: none; max-width: 48%; }
+.ds-team .ds-crest { width: 28px; height: 28px; }
+.ds-crest { border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.2); }
+.ds-qa { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 18px 16px 0; }
+.ds-qc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 74px;
+  border-radius: var(--radius-md); background: var(--ds-surface); border: 1px solid var(--ds-border); box-shadow: var(--ds-card-shadow);
+  color: var(--ds-fg); font-size: 12px; font-weight: 700; text-decoration: none; position: relative; transition: transform 0.12s; }
+.ds-qc:active { transform: scale(0.96); }
+.ds-qc svg { color: var(--ds-primary); }
+.ds-qbadge { position: absolute; top: -6px; inset-inline-start: 6px; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: var(--radius-full); background: var(--ds-primary); color: #fff; font-size: 10px; font-weight: 800; display: grid; place-items: center; }
+.ds-sec { display: flex; flex-direction: column; }
+.ds-sech { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ds-sect { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 800; margin: 0; }
+.ds-sect-ic { width: 28px; height: 28px; border-radius: 50%; background: var(--ds-grad-icon); display: grid; place-items: center; color: #fff; flex: none; }
+.ds-more { display: inline-flex; align-items: center; gap: 3px; color: var(--ds-primary); font-size: 13px; font-weight: 700; text-decoration: none; }
+.ds-camp { position: relative; display: block; height: 150px; border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; }
+.ds-camp-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ds-camp-ov { position: absolute; inset: 0; background: linear-gradient(270deg, rgb(12 8 35 / 0.9) 0%, rgb(12 8 35 / 0.62) 45%, rgb(12 8 35 / 0.06) 100%); }
+.ds-camp-ct { position: absolute; inset: 0; padding: 16px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.ds-camp-kick { color: #fff; font-size: 27px; font-weight: 900; line-height: 1.1; }
+.ds-camp-title { color: #fff; font-size: 16px; font-weight: 500; margin-top: 4px; opacity: 0.95; }
+.ds-camp-btn { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px;
+  border-radius: 12px; background: var(--ds-grad); color: #fff; font-weight: 700; font-size: 14px; box-shadow: var(--ds-primary-shadow); }
+.ds-reels { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; scroll-snap-type: x mandatory; }
+.ds-reels::-webkit-scrollbar { display: none; }
+.ds-reel { position: relative; width: 112px; flex: none; aspect-ratio: 9 / 15; border-radius: var(--radius-md); overflow: hidden;
+  border: 1px solid var(--ds-border); scroll-snap-align: start; text-decoration: none; background: var(--ds-elev); }
+.ds-reel-media, .ds-reel-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ds-reel-ph { background: var(--ds-grad-icon); }
+.ds-reel-g { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / 0.65), transparent 55%); }
+.ds-reel-views { position: absolute; bottom: 8px; inset-inline-end: 8px; display: inline-flex; align-items: center; gap: 4px; color: #fff; font-size: 12px; font-weight: 700; }
