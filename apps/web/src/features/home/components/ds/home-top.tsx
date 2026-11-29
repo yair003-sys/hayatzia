@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import Link from 'next/link'
 import type { Route } from 'next'
 import { connection } from 'next/server'
-import { BarChart3, Car, Clapperboard, Flag, MessageSquare, Play, Search } from 'lucide-react'
+import { BarChart3, Car, Clapperboard, Flag, MessageSquare, Play, Search, type LucideIcon } from 'lucide-react'
 import { Bell } from '@/features/activity/components/bell'
 import { getUnreadCount } from '@/features/activity/server/queries'
 import { getHotClips } from '../../server/queries'
@@ -92,13 +92,13 @@ export function DsUserRow({
 }
 
 // ── quick actions (real routes only) ────────────────────────────────────────────────
-const QUICK = [
+const QUICK: ReadonlyArray<{ href: Route; label: string; Icon: LucideIcon; chat?: boolean }> = [
   { href: '/matches/predict', label: 'הצבעות', Icon: BarChart3 },
   { href: '/inbox', label: 'צ׳אט', Icon: MessageSquare, chat: true },
   { href: '/campaigns', label: 'קמפיינים', Icon: Flag },
   { href: '/square', label: 'הכיכר', Icon: Clapperboard },
   { href: '/stand/trips', label: 'טרמפים', Icon: Car },
-] as const
+]
 
 export function DsQuickActions() {
   return (
