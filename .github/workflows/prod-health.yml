@@ -1,0 +1,56 @@
+name: prod-health
+
+# Production uptime + schema guard (added after the 2026-11-30 birth_md incident). It curls the live production
+# /api/health, which runs the app's core reads against the real production database. A non-200 means production is
+# broken — most importantly, code that reads a column a migration has not yet applied to production. Runs right after
+# the main build pipeline (web-ci) finishes and every 15 minutes as a backstop.
+on:
+  workflow_run:
+    workflows: ['web-ci']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  deployments: read
+  actions: read
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Curl production /api/health
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # If this was triggered by a web-ci run, give Vercel a moment to finish deploying the new build.
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then sleep 120; fi
+
+          # The URL of the most recent successful Production deployment (Vercel publishes it to GitHub Deployments).
+          DID=$(gh api "repos/$REPO/deployments?environment=Production&per_page=1" -q '.[0].id')
+          if [ -z "$DID" ] || [ "$DID" = "null" ]; then echo "No production deployment found"; exit 1; fi
+          URL=$(gh api "repos/$REPO/deployments/$DID/statuses" -q '[.[]|select(.state=="success")][0].environment_url')
+          if [ -z "$URL" ] || [ "$URL" = "null" ]; then echo "No successful deployment URL yet"; exit 0; fi
+          echo "Probing $URL/api/health"
+
+          # Retry a few times to ride out a cold start, then judge the final result.
+          code=000; body=''
+          for i in 1 2 3 4 5; do
+            body=$(curl -s -m 20 -w '\n%{http_code}' "$URL/api/health" || true)
+            code=$(printf '%s' "$body" | tail -n1)
+            body=$(printf '%s' "$body" | sed '$d')
+            echo "attempt $i -> HTTP $code: $body"
+            if [ "$code" = "200" ]; then break; fi
+            sleep 20
+          done
+
+          if [ "$code" != "200" ]; then
+            echo "::error title=Production health check failed::$URL/api/health returned HTTP $code — production may be broken (e.g. a column read before its migration was applied). Body: $body"
+            exit 1
+          fi
+          echo "Production is healthy."
