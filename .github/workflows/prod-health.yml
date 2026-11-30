@@ -31,11 +31,17 @@ jobs:
           # If this was triggered by a web-ci run, give Vercel a moment to finish deploying the new build.
           if [ "${{ github.event_name }}" = "workflow_run" ]; then sleep 120; fi
 
-          # The URL of the most recent successful Production deployment (Vercel publishes it to GitHub Deployments).
-          DID=$(gh api "repos/$REPO/deployments?environment=Production&per_page=1" -q '.[0].id')
-          if [ -z "$DID" ] || [ "$DID" = "null" ]; then echo "No production deployment found"; exit 1; fi
-          URL=$(gh api "repos/$REPO/deployments/$DID/statuses" -q '[.[]|select(.state=="success")][0].environment_url')
-          if [ -z "$URL" ] || [ "$URL" = "null" ]; then echo "No successful deployment URL yet"; exit 0; fi
+          # The stable, public production domain. Set it once as a repo variable: `gh variable set PROD_URL`.
+          # (The per-deployment Vercel URLs are protected by Vercel Authentication and return 302, so we need the
+          # public alias the fans actually use.) Falls back to the latest deployment URL only if the variable is unset.
+          URL='${{ vars.PROD_URL }}'
+          if [ -z "$URL" ]; then
+            DID=$(gh api "repos/$REPO/deployments?environment=Production&per_page=1" -q '.[0].id')
+            if [ -z "$DID" ] || [ "$DID" = "null" ]; then echo "PROD_URL not set and no production deployment found"; exit 1; fi
+            URL=$(gh api "repos/$REPO/deployments/$DID/statuses" -q '[.[]|select(.state=="success")][0].environment_url')
+          fi
+          if [ -z "$URL" ] || [ "$URL" = "null" ]; then echo "No production URL available yet"; exit 0; fi
+          URL="${URL%/}"
           echo "Probing $URL/api/health"
 
           # Retry a few times to ride out a cold start, then judge the final result.
