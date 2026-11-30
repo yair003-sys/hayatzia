@@ -2,12 +2,13 @@ import 'server-only'
 import { cache } from 'react'
 import { createClient } from '@/lib/supabase/server'
 import { teamById, type Team } from '@/features/teams/data'
+import { isBirthdayToday } from '@/features/profile/birthday'
 
 export type SessionProfile =
   | { status: 'disabled' } // no Supabase in this environment (CI, plain local run)
   | { status: 'signed-out' }
   | { status: 'no-profile'; userId: string }
-  | { status: 'ready'; userId: string; nick: string; team: Team }
+  | { status: 'ready'; userId: string; nick: string; team: Team; birthdayToday: boolean }
   // The profile read failed (load test 2026-10-17: under load this sent signed-in fans to onboarding, and onboarding
   // then back to the home). Nobody is redirected; the layout says "could not load" and offers a retry.
   | { status: 'error'; userId: string }
@@ -21,13 +22,13 @@ export const getSessionProfile = cache(async (): Promise<SessionProfile> => {
   if (!userId) return { status: 'signed-out' }
   const { data: row, error } = await supabase
     .from('profiles')
-    .select('nick, team_id')
+    .select('nick, team_id, birth_md')
     .eq('user_id', userId)
     .maybeSingle()
   if (error) return { status: 'error', userId }
   const team = row ? teamById(row.team_id) : undefined
   if (!row || !team) return { status: 'no-profile', userId }
-  return { status: 'ready', userId, nick: row.nick, team }
+  return { status: 'ready', userId, nick: row.nick, team, birthdayToday: isBirthdayToday(row.birth_md) }
 })
 
 export type PrivateProfile = { birthDate: string | null; dmRequests: 'everyone' | 'team' | 'qr'; qrCode: string }

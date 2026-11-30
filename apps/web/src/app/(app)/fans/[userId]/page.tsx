@@ -80,7 +80,17 @@ async function FanCard({ userId }: { userId: string }) {
             </div>
           </div>
 
-          <h2 className="t-serif text-[26px] leading-tight">{fan.nick}</h2>
+          <h2 className="t-serif flex flex-wrap items-center gap-2 text-[26px] leading-tight">
+            {fan.nick}
+            {fan.birthdayToday && (
+              <span
+                className="inline-flex items-center gap-1 rounded-full bg-[rgb(160_32_240_/_0.16)] px-2.5 py-1 text-[12.5px] font-extrabold text-[#b746ff]"
+                title="חוגג/ת היום יום הולדת"
+              >
+                <span aria-hidden="true">🎂</span> יום הולדת!
+              </span>
+            )}
+          </h2>
 
           <div className="mt-2 flex flex-wrap items-center gap-2">
             {card?.label && (
