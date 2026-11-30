@@ -5,8 +5,8 @@ export async function proxy(request: NextRequest) {
   return updateSession(request)
 }
 
-// /api/alerts (the dispatch call and the banner's per-alert text) reads no session: skipping the proxy keeps those
-// responses free of Set-Cookie (so the CDN can share them) and spares a session refresh per fan per goal.
+// /api/alerts and /api/health read no session: skipping the proxy keeps those responses free of Set-Cookie (so the
+// CDN can share them) and spares a session refresh. /api/health is the production uptime probe (prod-health workflow).
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|api/alerts|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|api/alerts|api/health|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)'],
 }
