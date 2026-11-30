@@ -1,3 +1,4 @@
+import { connection } from 'next/server'
 import { NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 
@@ -6,12 +7,13 @@ import { createAdminClient } from '@/lib/supabase/admin'
 // It runs the app's core reads against the REAL production schema (service-role client) and fails loudly if any error.
 // It returns only check names + ok flags — never row data or raw SQL errors — so it is safe to expose unauthenticated.
 // The prod-health workflow curls it after every deploy and on a schedule; a non-200 means production is broken.
-export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
 type Check = { name: string; ok: boolean }
 
 export async function GET() {
+  // Opt out of caching (Cache Components): always hit the live database so the probe reflects production right now.
+  await connection()
   const admin = createAdminClient()
   if (!admin) {
     // No service key in this environment (e.g. CI without Supabase) — we cannot judge production health here.
