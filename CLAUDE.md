@@ -38,6 +38,7 @@ The Claude sandbox cannot reach the npm registry, and GitHub's raw job logs (blo
 
 ## Standing technical rules
 - Security rules live in code: legacy `firestore.rules` (publish in the Firebase console after every change); new app RLS in SQL migrations (`apps/web/supabase/migrations`), covered by pgTAP tests in `apps/web/supabase/tests` that run in CI (`web-db.yml`) on a fresh local database. Apply a migration to staging, verify, then production.
+- **`main` auto-deploys to Vercel production, but migrations are applied by hand.** So never merge to `main` code that reads a new column/table before that migration has been applied to **production**, or the whole app can break there (a failed `select` in a core query like `getSessionProfile` blanks every screen). Either apply the prod migration first, or write the code to tolerate the column being absent, and only then wire the real read. This bit us on 2026-11-30 (the `birth_md` birthday badge) — see COMPANY.
 - Private messages are end-to-end encrypted. Never add a path that sends their plaintext to the server.
 - Demo or sample content must always be labelled as such.
 - Always think about scale: indexes for every query, keyset pagination, no N+1, counters by trigger, media through Storage + CDN.
