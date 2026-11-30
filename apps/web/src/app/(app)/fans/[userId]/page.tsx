@@ -42,7 +42,7 @@ async function FanCard({ userId }: { userId: string }) {
   const colours = { '--club': fan.team.bg, '--club2': fan.team.ring, '--club-rgb': a.rgb, '--club-on': a.on } as CSSProperties
 
   return (
-    <div className="space-y-5" style={colours}>
+    <div className="space-y-5 club-area" style={colours}>
       <article className="overflow-hidden rounded-3xl bg-surface" aria-label={`הפרופיל של ${fan.nick}`}>
         {/* Cover (read-only). */}
         <div className="relative h-44" style={{ background: 'linear-gradient(135deg, var(--club) -10%, #0b1026 78%)' }}>

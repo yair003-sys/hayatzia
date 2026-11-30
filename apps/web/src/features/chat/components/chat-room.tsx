@@ -376,7 +376,7 @@ export function ChatRoom({
   return (
     <div
       ref={root}
-      className="chat-doodle flex min-h-[60dvh] flex-col"
+      className="chat-doodle club-area flex min-h-[60dvh] flex-col"
       style={doodle ? ({ '--doodle': doodle } as CSSProperties) : undefined}
       // Escape anywhere in the chat (box, reply bar, message actions) cancels a reply and closes the actions.
       onKeyDown={(e) => {

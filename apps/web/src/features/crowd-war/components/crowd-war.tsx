@@ -30,7 +30,7 @@ export async function HomeCrowdWar({ fixture, home, away }: Props) {
   const phase = warPhase(fixture.t, clock())
   if (phase === 'soon') {
     return (
-      <div className="cw" role="group" aria-label="מלחמת הקהלים">
+      <div className="cw club-area" role="group" aria-label="מלחמת הקהלים">
         <p className="cw-head">
           <span className="cw-title">מלחמת הקהלים</span>
           {fixture.dm && <span className="sh-tag">לדוגמה</span>}
@@ -67,7 +67,7 @@ export function WarBar(props: { phase: 'open' | 'final'; home: Side; away: Side;
   const result = phase === 'final' ? resultLine(home.short, away.short, score.home, score.away) : null
 
   return (
-    <div className="cw" style={style} data-phase={phase} role="group" aria-label="מלחמת הקהלים">
+    <div className="cw club-area" style={style} data-phase={phase} role="group" aria-label="מלחמת הקהלים">
       <p className="cw-head">
         <span className="cw-title">מלחמת הקהלים</span>
         {demo && <span className="sh-tag">לדוגמה</span>}
