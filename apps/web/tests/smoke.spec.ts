@@ -37,7 +37,8 @@ test('login funnel: welcome → account (Google only, 5-step)', async ({ page })
 
 test('a tab URL loads directly and stays selected after refresh', async ({ page }) => {
   await page.goto('/square')
-  const current = page.getByRole('link', { name: 'כיכר' })
+  const nav = page.getByRole('navigation', { name: 'ניווט ראשי' })
+  const current = nav.getByRole('link', { name: 'יצירה' })
   await expect(current).toHaveAttribute('aria-current', 'page')
   await page.reload()
   await expect(current).toHaveAttribute('aria-current', 'page')
