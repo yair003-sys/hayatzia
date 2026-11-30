@@ -7,7 +7,6 @@ import { createAdminClient } from '@/lib/supabase/admin'
 // It runs the app's core reads against the REAL production schema (service-role client) and fails loudly if any error.
 // It returns only check names + ok flags — never row data or raw SQL errors — so it is safe to expose unauthenticated.
 // The prod-health workflow curls it after every deploy and on a schedule; a non-200 means production is broken.
-export const runtime = 'nodejs'
 
 type Check = { name: string; ok: boolean }
 
