@@ -37,7 +37,7 @@ export function DsHeader({ userId }: { userId: string }) {
         <b dir="ltr">ONE<span>FAN</span></b>
       </Link>
       <Link href={'/stand/market' as Route} className="ds-hbtn" aria-label="חיפוש">
-        <Search size={25} strokeWidth={2} aria-hidden="true" />
+        <Search size={22} strokeWidth={2} aria-hidden="true" />
       </Link>
     </header>
   )
@@ -110,7 +110,7 @@ export function DsQuickActions() {
               <ChatBadge />
             </Suspense>
           ) : null}
-          <Icon size={26} strokeWidth={2} aria-hidden="true" />
+          <Icon size={21} strokeWidth={2} aria-hidden="true" />
           <span>{label}</span>
         </Link>
       ))}
@@ -157,7 +157,7 @@ export async function DsReels({ meId, teamId }: { meId: string; teamId: string }
       <div className="ds-sech">
         <h2 className="ds-sect">
           <span className="ds-sect-ic">
-            <Play size={16} className="fill-current" aria-hidden="true" />
+            <Play size={13} className="fill-current" aria-hidden="true" />
           </span>
           הכיכר
         </h2>
