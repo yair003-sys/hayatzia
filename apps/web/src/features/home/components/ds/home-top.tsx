@@ -58,26 +58,31 @@ export function DsUserRow({
   avatarUrl,
   team,
   points,
+  birthday = false,
 }: {
   nick: string
   avatarUrl: string | null
   team: Team
   points: number
+  birthday?: boolean
 }) {
   return (
     <div className="ds-urow">
       <Link href="/me" className="ds-user" aria-label="הפרופיל שלי">
-        <span className="ds-ava">
+        <span className="ds-ava" data-bday={birthday ? '' : undefined}>
           {avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={avatarUrl} alt="" />
           ) : (
             <span className="ds-ava-fallback">{nick.slice(0, 1)}</span>
           )}
+          {birthday && <span className="ds-bday-cake" aria-hidden="true">🎂</span>}
         </span>
         <span className="ds-hey">
-          <span className="ds-greet">היי, {nick} 👋</span>
-          <span className="ds-points">נקודות {nf(points)}</span>
+          <span className="ds-greet">
+            {birthday ? `מזל טוב, ${nick}!` : `היי, ${nick} 👋`}
+          </span>
+          <span className="ds-points">{birthday ? 'חוגגים היום יום הולדת 🎉' : `נקודות ${nf(points)}`}</span>
         </span>
       </Link>
       <Link href="/me" className="ds-team" aria-label={`הקבוצה שלי: ${team.name}`}>

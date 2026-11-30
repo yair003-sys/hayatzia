@@ -2055,6 +2055,11 @@ body:has(.chat-dock) .app-main, .app-main :has(.chat-dock) { display: flex; flex
   background: var(--ds-grad-icon); color: #fff; box-shadow: 0 0 0 2px var(--ds-primary); }
 .ds-ava img { width: 100%; height: 100%; object-fit: cover; }
 .ds-ava-fallback { font-weight: 800; font-size: 15px; }
+/* Birthday badge (owner 2026-11-29): a cake on the fan's own avatar, with a purple ring. */
+.ds-ava[data-bday] { position: relative; overflow: visible; box-shadow: 0 0 0 2px #b746ff; }
+.ds-ava[data-bday] img { border-radius: 50%; }
+.ds-bday-cake { position: absolute; bottom: -5px; inset-inline-end: -5px; font-size: 15px; line-height: 1;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.55)); }
 .ds-hey { display: flex; flex-direction: column; font-size: 14px; font-weight: 700; line-height: 1.25; min-width: 0; }
 .ds-greet { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .ds-points { font-size: 11px; font-weight: 600; color: var(--ds-primary); }

@@ -31,7 +31,7 @@ async function Home() {
   return (
     <>
       <DsHeader userId={s.userId} />
-      <DsUserRow nick={s.nick} avatarUrl={photos.avatarUrl} team={team} points={card?.points ?? 0} />
+      <DsUserRow nick={s.nick} avatarUrl={photos.avatarUrl} team={team} points={card?.points ?? 0} birthday={s.birthdayToday} />
       <DsQuickActions />
       <main className="ds-home-main">
         <Suspense fallback={<div className="skeleton h-[150px] rounded-[18px]" aria-hidden="true" />}>
