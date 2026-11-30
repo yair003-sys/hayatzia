@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import Link from 'next/link'
-import { IdCard } from 'lucide-react'
+import { IdCard, Sun } from 'lucide-react'
 import { getPrivateProfile, getSessionProfile } from '@/features/profile/server/queries'
 import { DmRequestsSetting } from '@/features/dm/components/dm-requests-setting'
 import { SignOutButton } from '@/features/profile/components/sign-out-button'
 import { InstallApp } from '@/features/pwa/install-app'
+import { ThemeToggle } from '@/features/theme/theme-toggle'
 import { PushToggle } from '@/features/push/components/push-toggle'
 import { pushConfigured } from '@/features/push/server/send'
 import { NotificationSettings } from '@/features/push/components/notification-settings'
@@ -48,6 +49,13 @@ async function Settings() {
         <Suspense fallback={null}>
           <AdminBadge />
         </Suspense>
+        <div className="ds flex items-center justify-between gap-3 rounded-2xl border border-line p-3">
+          <span className="flex items-center gap-2 font-medium">
+            <Sun className="size-4" aria-hidden="true" />
+            מראה
+          </span>
+          <ThemeToggle />
+        </div>
         <InstallApp />
         {pushConfigured() && env.NEXT_PUBLIC_VAPID_PUBLIC_KEY && <PushToggle vapidPublicKey={env.NEXT_PUBLIC_VAPID_PUBLIC_KEY} />}
         <NotificationSettings initial={prefs} />
