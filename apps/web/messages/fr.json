@@ -15,7 +15,9 @@
     "me": "Ma carte",
     "rides": "Trajets",
     "home": "Accueil",
-    "community": "Communauté"
+    "community": "Communauté",
+    "create": "Créer",
+    "profile": "Profil"
   },
   "account": {
     "signOut": "Se déconnecter",

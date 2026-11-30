@@ -15,7 +15,9 @@
     "me": "My Card",
     "rides": "Rides",
     "home": "Home",
-    "community": "Community"
+    "community": "Community",
+    "create": "Create",
+    "profile": "Profile"
   },
   "account": {
     "signOut": "Sign out",

@@ -15,7 +15,9 @@
     "me": "Mi tarjeta",
     "rides": "Viajes",
     "home": "Inicio",
-    "community": "Comunidad"
+    "community": "Comunidad",
+    "create": "Crear",
+    "profile": "Perfil"
   },
   "account": {
     "signOut": "Cerrar sesión",

@@ -819,15 +819,19 @@
   .tb-link:hover { color: var(--color-fg); }
   .tb-label { max-width: 100%; overflow: hidden; font-size: 10.5px; font-weight: 500; line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
   .tb-icon { display: grid; place-items: center; }
-  .tb-link[aria-current='page'] { color: #fff; background: var(--color-accent-soft); }
-  .tb-link[aria-current='page'] .tb-icon { color: var(--color-accent-text); }
+  /* Active tab: brand purple (general screens), decoupled from the club colour (owner decision 2026-11-29). */
+  .tb-link[aria-current='page'] { color: #fff; background: rgb(160 32 240 / 0.16); }
+  .tb-link[aria-current='page'] .tb-icon { color: #b746ff; }
   .tb-link[aria-current='page'] .tb-label { font-weight: 700; }
-  /* The Square: a raised tile in the logo's blue-to-green. */
-  .tb-link[data-main] .tb-icon { width: 2.6rem; height: 2.6rem; margin-top: -1.15rem; border-radius: 0.9rem; color: #fff;
-    background: linear-gradient(135deg, var(--color-accent-2), var(--color-accent) 55%, #00b85a); border: 2px solid var(--color-canvas);
-    box-shadow: 0 10px 22px -8px rgb(var(--t-rgb, 0 102 255) / 0.9); transition: transform 0.3s var(--ease-spring); }
+  /* "Create": the raised purple button in the middle. */
+  .tb-link[data-main] { background: transparent; }
+  .tb-link[data-main] .tb-icon { width: 2.7rem; height: 2.7rem; margin-top: -1.15rem; border-radius: 1rem; color: #fff;
+    background: linear-gradient(140deg, #b746ff, #9200f5 60%, #7a00d6); border: 2px solid var(--color-canvas);
+    box-shadow: 0 12px 24px -8px rgb(160 32 240 / 0.75); transition: transform 0.3s var(--ease-spring); }
+  .tb-link[data-main] .tb-label { font-weight: 600; }
   .tb-link[data-main][aria-current='page'] { background: transparent; }
-  .tb-link[data-main][aria-current='page'] .tb-icon { color: #fff; transform: translateY(-2px); box-shadow: 0 10px 26px -6px rgb(0 255 102 / 0.6); }
+  .tb-link[data-main][aria-current='page'] .tb-icon { color: #fff; transform: translateY(-2px); box-shadow: 0 14px 28px -6px rgb(160 32 240 / 0.85); }
+  .tb-link[data-main][aria-current='page'] .tb-label { color: #b746ff; }
   body:has(.sq-root) { background: #000; }
 }
 
