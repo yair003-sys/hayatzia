@@ -2,7 +2,6 @@ import 'server-only'
 import { cache } from 'react'
 import { createClient } from '@/lib/supabase/server'
 import { teamById, type Team } from '@/features/teams/data'
-import { isBirthdayToday } from '@/features/profile/birthday'
 
 export type SessionProfile =
   | { status: 'disabled' } // no Supabase in this environment (CI, plain local run)
@@ -22,13 +21,15 @@ export const getSessionProfile = cache(async (): Promise<SessionProfile> => {
   if (!userId) return { status: 'signed-out' }
   const { data: row, error } = await supabase
     .from('profiles')
-    .select('nick, team_id, birth_md')
+    .select('nick, team_id')
     .eq('user_id', userId)
     .maybeSingle()
   if (error) return { status: 'error', userId }
   const team = row ? teamById(row.team_id) : undefined
   if (!row || !team) return { status: 'no-profile', userId }
-  return { status: 'ready', userId, nick: row.nick, team, birthdayToday: isBirthdayToday(row.birth_md) }
+  // NOTE: birth_md is read only after the birthday migration is applied to production; until then the column does not
+  // exist and selecting it fails every session read. Badge re-enabled together with the migration (see COMPANY task).
+  return { status: 'ready', userId, nick: row.nick, team, birthdayToday: false }
 })
 
 export type PrivateProfile = { birthDate: string | null; dmRequests: 'everyone' | 'team' | 'qr'; qrCode: string }
