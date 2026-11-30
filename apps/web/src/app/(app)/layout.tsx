@@ -8,8 +8,8 @@ import { AlertBannerGate } from '@/features/push/components/alert-banner-gate'
 
 export default function AppLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // display:contents wrapper: carries the club colour (set by ClubTheme) to every child — feed, bell, tab bar —
-    // without adding a box. The club read is dynamic, so it lives inside its own <Suspense> like the other gates.
+    // display:contents wrapper for the app. ClubTheme supplies the club colour to the `.club-area` wrappers only
+    // (general screens stay purple); its read is dynamic, so it lives inside its own <Suspense> like the other gates.
     <div className="app-shell contents">
       <Suspense fallback={null}>
         <ClubTheme />

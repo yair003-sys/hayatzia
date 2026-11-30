@@ -129,7 +129,7 @@ export function WallFeed({
   }, [posts, tab])
 
   return (
-    <div className="wl">
+    <div className="wl club-area">
       <div className="wl-in">
         <header className="wl-bar">
           <div className="wl-top">

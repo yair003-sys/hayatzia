@@ -20,7 +20,7 @@ export const metadata: Metadata = { title: 'הכרטיס שלי' }
 // another fan is /fans/[userId].
 export default function MePage() {
   return (
-    <section className="space-y-6">
+    <section className="space-y-6 club-area">
       <h1 className="sr-only">הכרטיס שלי</h1>
       <Suspense fallback={<div className="skeleton h-72 rounded-3xl" aria-hidden="true" />}>
         <Profile />

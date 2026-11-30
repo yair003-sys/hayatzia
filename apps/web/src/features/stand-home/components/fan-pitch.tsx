@@ -22,7 +22,7 @@ export function FanPitch({ team, initial }: { team: Team; initial: PlayerRow[] }
     <PlayerCard key={p.id} p={p} team={team} style={style} onOpen={() => setOpen(p)} />
   )
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 club-area">
       {xi.length > 0 ? (
         <div className="sh-pitch">
           <div className="sh-lines" aria-hidden="true">
