@@ -91,6 +91,33 @@
   }
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+  /* Light ("daylight") mode — owner spec + mockup, 2026-11-29. OPT-IN only: the app stays dark by default (the @theme
+     values above); light applies solely when the viewer picks it (ThemeToggle sets data-theme='light' on <html>), so
+     no existing user is affected. Rolls out screen by screen; the neutral --color-* tokens flip here, club colour and
+     the purple accent are unchanged. Accent text/soft darken a touch so purple stays legible on white. */
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --color-canvas: #f4f2fa;
+    --color-elev: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-2: #f6f4fb;
+    --color-surface-3: #ece7f5;
+    --color-fg: #140f2e;
+    --color-muted: #5f5974;
+    --color-dim: #837c95;
+    --color-line: rgb(16 11 43 / 0.12);
+    --color-line-soft: rgb(16 11 43 / 0.06);
+    --color-line-strong: rgb(16 11 43 / 0.2);
+    --color-accent-text: #7600d8;
+    --color-accent-soft: rgb(146 0 245 / 0.1);
+    --acc-text: #7600d8;
+    --acc-soft: rgb(146 0 245 / 0.1);
+    --color-live: #e11d48;
+    --color-ok: #16a34a;
+    --color-warn: #b45309;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
@@ -1729,6 +1756,14 @@ body:has(.chat-dock) .app-main, .app-main :has(.chat-dock) { display: flex; flex
     background: radial-gradient(135% 65% at 50% -6%, #180f2c 0%, transparent 55%), var(--h2-bg);
     /* the app shell already pads 1rem each side; cancel it so the home controls its own 16px gutter edge-to-edge */
     margin-inline: -1rem;
+  }
+  /* Daylight mode for the home's lower sections (opt-in; owner 2026-11-29) — mirrors the .ds light tokens so the whole
+     home reads as one light screen, with a soft light wash instead of the dark radial. */
+  :root[data-theme='light'] .home2 {
+    --h2-bg: #f4f2fa; --h2-card: #ffffff; --h2-hi: #f3eefb; --h2-brand: #9200f5; --brand2: #b746ff;
+    --h2-line: #e6def3; --h2-fg: #140f2e; --h2-mut: #5f5974; --h2-dim: #837c95;
+    --h2-green: #16a34a; --h2-gold: #b8860b; --warn: #e11d48;
+    background: radial-gradient(135% 65% at 50% -6%, #efe8fb 0%, transparent 55%), var(--h2-bg);
   }
   .home2 a { color: inherit; }
 
