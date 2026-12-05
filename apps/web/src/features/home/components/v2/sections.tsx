@@ -27,7 +27,9 @@ import { displayTeam } from '@/features/matches/api-teams'
 import { kickoffDay, kickoffTime } from '@/features/matches/format'
 import { getLeague } from '@/features/matches/server/queries'
 import { clubApiIds } from '@/features/stand-home/server/queries'
-import { nextClubFixture } from '../../schema'
+import { minuteLabel } from '@/features/stand-home/schema'
+import { sideScore } from '@/features/matches/live'
+import { anyLiveFixture, liveClubFixture, nextClubFixture } from '../../schema'
 import { getHotClips } from '../../server/queries'
 import { getTeamNews } from '@/features/team-news/server/queries'
 import { totalReactions } from '@/features/team-news/schema'
@@ -149,7 +151,62 @@ export async function NextMatchCard({ team }: { team: Team }) {
   const league = await getLeague()
   if (!league) return null
   const ids = clubApiIds(league, team.id)
-  const next = nextClubFixture(league.fixtures, ids, clock())
+  const now = clock()
+  // A live match leads the home: the club's own game first, otherwise any league game that is on right now — so the
+  // home is the single place the live match lives (it used to appear only in the community), and it pulls fans into
+  // the live chat instead of showing a countdown to a later fixture.
+  const logoOf = (apiId: number) => league.teams[String(apiId)]?.logo || undefined
+  const nameOf = (apiId: number) => displayTeam(apiId, league.teams[String(apiId)]?.name)
+  const liveFixture = liveClubFixture(league.fixtures, ids, now) ?? anyLiveFixture(league.fixtures, now)
+  if (liveFixture) {
+    // Natural order: home team on one side, away on the other, so the live score (home:away) lines up with the crests.
+    const clubAtHome = ids.includes(liveFixture.h)
+    const mineColors = { bg: team.bg, bar: team.bar }
+    const home = clubAtHome
+      ? { name: team.name, short: team.short, logo: logoOf(liveFixture.h), colors: mineColors }
+      : { ...nameOf(liveFixture.h), logo: logoOf(liveFixture.h) }
+    const away = ids.includes(liveFixture.a)
+      ? { name: team.name, short: team.short, logo: logoOf(liveFixture.a), colors: mineColors }
+      : { ...nameOf(liveFixture.a), logo: logoOf(liveFixture.a) }
+    return (
+      <section className="h2-match h2-match-live" aria-label="משחק חי">
+        <span className="h2-match-bg" aria-hidden="true" />
+        <span className="h2-match-shade" aria-hidden="true" />
+        <div className="h2-match-top">
+          <span className="h2-match-pill h2-match-pill-live">
+            <i className="h2-live-dot" aria-hidden="true" />
+            משחק חי · {minuteLabel(liveFixture, now)}
+          </span>
+          <span className="h2-match-league">
+            ליגת העל{liveFixture.dm ? ' · לדוגמה' : ''}
+            <BallGlyph />
+          </span>
+        </div>
+        <Link href={`/matches/${liveFixture.id}`} className="h2-match-teams" aria-label={`${home.name} נגד ${away.name}`}>
+          <span className="h2-match-team">
+            <Crest logo={home.logo} short={home.short} colors={(home as { colors?: { bg: string; bar: string } }).colors} />
+            <b>{home.name}</b>
+          </span>
+          <span className="h2-match-score" aria-hidden="true">{sideScore(liveFixture)}</span>
+          <span className="h2-match-team">
+            <Crest logo={away.logo} short={away.short} colors={(away as { colors?: { bg: string; bar: string } }).colors} />
+            <b>{away.name}</b>
+          </span>
+        </Link>
+        <div className="h2-match-foot">
+          <span className="h2-match-when">
+            <HomeGlyph />
+            {liveFixture.v || 'משחק חי עכשיו'}
+          </span>
+          <Link href={`/matches/${liveFixture.id}/live` as Route} className="h2-match-cta h2-match-cta-live">
+            <Play className="size-4 fill-current" aria-hidden="true" />
+            כנס לצ׳אט החי
+          </Link>
+        </div>
+      </section>
+    )
+  }
+  const next = nextClubFixture(league.fixtures, ids, now)
   if (!next) {
     return (
       <section className="h2-match h2-match-empty" aria-label="המשחק הבא">
@@ -158,8 +215,6 @@ export async function NextMatchCard({ team }: { team: Team }) {
       </section>
     )
   }
-  const logoOf = (apiId: number) => league.teams[String(apiId)]?.logo || undefined
-  const nameOf = (apiId: number) => displayTeam(apiId, league.teams[String(apiId)]?.name)
   const atHome = ids.includes(next.h)
   const mine = { name: team.name, short: team.short, logo: logoOf(atHome ? next.h : next.a), colors: { bg: team.bg, bar: team.bar } }
   const rivalId = atHome ? next.a : next.h

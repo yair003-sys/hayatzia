@@ -1810,6 +1810,14 @@ body:has(.chat-dock) .app-main, .app-main :has(.chat-dock) { display: flex; flex
   .home2 .h2-match-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.9rem; }
   .home2 .h2-match-when { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; color: #e7defb; min-width: 0; }
   .home2 .h2-match-cta { display: inline-flex; align-items: center; gap: 6px; flex: none; background: linear-gradient(160deg, #a855f7, var(--h2-brand)); color: #fff; font-weight: 800; font-size: 0.82rem; padding: 10px 18px; border-radius: 13px; box-shadow: 0 8px 20px -8px var(--h2-brand); }
+  /* Live match on the home (owner 2026-12-05): the same card, now leading with a live score + red "join the live chat". */
+  .home2 .h2-match-live { box-shadow: 0 0 0 1px rgb(255 23 77 / 0.35), 0 18px 40px -16px rgb(255 23 77 / 0.5); }
+  .home2 .h2-match-pill-live { background: rgb(255 23 77 / 0.22); border-color: rgb(255 23 77 / 0.6); color: #fff; }
+  .home2 .h2-live-dot { width: 8px; height: 8px; border-radius: 999px; background: #ff174d; box-shadow: 0 0 0 0 rgb(255 23 77 / 0.6); animation: h2livepulse 1.6s ease-out infinite; }
+  @keyframes h2livepulse { 0% { box-shadow: 0 0 0 0 rgb(255 23 77 / 0.6); } 70% { box-shadow: 0 0 0 7px rgb(255 23 77 / 0); } 100% { box-shadow: 0 0 0 0 rgb(255 23 77 / 0); } }
+  @media (prefers-reduced-motion: reduce) { .home2 .h2-live-dot { animation: none; } }
+  .home2 .h2-match-score { font-size: 2rem; font-weight: 900; letter-spacing: 1px; color: #fff; font-variant-numeric: tabular-nums; }
+  .home2 .h2-match-cta-live { background: linear-gradient(160deg, #ff4d6d, #ff174d); box-shadow: 0 8px 20px -8px rgb(255 23 77 / 0.9); }
   .home2 .h2-match-empty { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; border: 1px solid var(--h2-line); background: var(--h2-card); }
   .home2 .h2-match-empty-txt { margin: 0; color: var(--h2-mut); font-size: 0.9rem; }
 
