@@ -13,6 +13,7 @@ import { canVote, pollState } from '@/features/crowd-verdict/schema'
 import type { CrowdState } from '@/features/crowd-verdict/server/queries'
 import { usePresence } from '@/features/stand-home/components/presence'
 import { BattleBar } from './battle-bar'
+import { TapReactions } from './tap-reactions'
 import { useBattle } from './use-battle'
 
 type Side = { id: string; short: string; bar: string }
@@ -139,6 +140,7 @@ export function MatchRoom({ fixtureId, kickoff, meId, myTeamId, home, away, init
           (await loadOlderMatchMessagesAction({ fixtureId, ...cursor })).data?.messages ?? null
         }
       />
+      {battle && writable && <TapReactions />}
     </section>
   )
 }
