@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { Suspense } from 'react'
-import { CalendarDays, Car, ChevronLeft, HeartHandshake, Music, Shirt, Trophy } from 'lucide-react'
+import { CalendarDays, Car, ChevronLeft, HeartHandshake, Music, Shirt } from 'lucide-react'
 import {
   ActivityTiles,
   ChatSection,
@@ -10,30 +10,20 @@ import {
   FansOfWeekSection,
   HomeHeader,
   HotSection,
-  LiveNow,
-  MatchExtras,
-  MatchNightHero,
   MiniTableSection,
   PlayersSection,
   Skel,
   StoriesSection,
   StoriesSkeleton,
 } from '@/features/home/components/sections'
-import { anyLiveFixture, liveClubFixture, nextClubFixture } from '@/features/home/schema'
+import { nextClubFixture } from '@/features/home/schema'
 import { displayTeam } from '@/features/matches/api-teams'
-import { LiveCard } from '@/features/matches/components/live-card'
 import { kickoffDay, kickoffTime } from '@/features/matches/format'
-import { liveNow } from '@/features/matches/live'
 import { getLeague } from '@/features/matches/server/queries'
 import { getSessionProfile } from '@/features/profile/server/queries'
-import { MatchTicket } from '@/features/stand-home/components/match-ticket'
-import { isTicketLive, pickTicket, teamAccent } from '@/features/stand-home/schema'
+import { teamAccent } from '@/features/stand-home/schema'
 import { clubApiIds, getStandHome } from '@/features/stand-home/server/queries'
-import { CheckinButton } from '@/features/stage4/components/checkin-button'
 import { LoadError } from '@/components/load-error'
-import { getCheckedIn } from '@/features/stage4/server/queries'
-import { DONE_STATUSES } from '@/features/matches/schema'
-import { roomState } from '@/features/match-room/schema'
 import { features } from '@/lib/flags'
 
 export const metadata: Metadata = { title: { absolute: 'onefan' } }
@@ -72,19 +62,10 @@ async function Home() {
   return (
     <div className="sh hm space-y-4" style={theme}>
       <HomeHeader team={team} userId={userId} />
-      <Suspense fallback={null}>
-        <LiveNow team={team} />
-      </Suspense>
       <Suspense fallback={<StoriesSkeleton />}>
         <StoriesSection team={team} userId={userId} nick={s.nick} />
       </Suspense>
       <ActivityTiles team={team} />
-      <Suspense fallback={<Skel h="h-[280px]" />}>
-        <MatchNightHero team={team} />
-      </Suspense>
-      <Suspense fallback={<Skel h="h-[120px]" />}>
-        <MatchExtras team={team} />
-      </Suspense>
       <Suspense fallback={<Skel h="h-[300px]" />}>
         <PlayersSection team={team} userId={userId} />
       </Suspense>
@@ -120,75 +101,26 @@ async function StandHome() {
   const s = await getSessionProfile()
   if (s.status !== 'ready') return null
   const team = s.team
-  // One round trip, not two: the counts and the squad start with the league; only the trips count and the check-in
-  // wait for it (they need the next match / the ticket).
+  // The live match, the next-match card and the match ticket all live on the home now (owner 2026-12-05) — the
+  // community keeps only the fan/utility sections, so nothing appears on both screens. We still need the next match,
+  // for the trips card's "next match" line and for the trips count.
   const plan = getLeague().then((league) => {
     const ids = clubApiIds(league, team.id)
-    const now = clock()
-    const ticket = league ? pickTicket(league.fixtures, ids, now) : null
-    const next = league ? nextClubFixture(league.fixtures, ids, now) : null
-    // The next match has its own card at the top; the ticket stays for a live or just-finished match.
-    const active = ticket ? ['open', 'closing'].includes(roomState(ticket.t, now)) : false
-    return { league, ids, now, ticket, next, active }
+    const next = league ? nextClubFixture(league.fixtures, ids, clock()) : null
+    return { league, ids, next }
   })
-  const [{ league, ids, now, ticket, next, active }, data, checked] = await Promise.all([
+  const [{ league, ids, next }, data] = await Promise.all([
     plan,
     getStandHome(
       team.id,
       s.userId,
       plan.then((p) => p.next?.id ?? null),
     ),
-    plan.then((p) => (p.ticket && p.active ? getCheckedIn(p.ticket.id) : false)),
   ])
-  // The live match featured at the very top of the home (LiveNow) is shown there only — leave it out here, so it never
-  // appears two or three times on the same screen (owner 2026-10-19).
-  const featuredLive = league ? (liveClubFixture(league.fixtures, ids, now) ?? anyLiveFixture(league.fixtures, now)) : null
-  const showTicket = (!ticket || ticket.id !== next?.id || active) && ticket?.id !== featuredLive?.id
   const nameOf = (apiId: number) => displayTeam(apiId, league?.teams[String(apiId)]?.name)
-  const live = (league ? liveNow(league.fixtures, now) : []).filter((f) => f.id !== featuredLive?.id)
 
   return (
     <div className="space-y-4">
-      {live.length > 0 && (
-        <section aria-labelledby="live-title" className="space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <h2 id="live-title" className="sh-sec flex-1">
-              <i className="sh-live-dot" aria-hidden="true" />
-              משחקים חיים
-            </h2>
-            <Link href="/matches" className="mt-2 shrink-0 rounded-full border border-line bg-white/4 px-3.5 py-1.5 text-[13px] font-bold">
-              הכול
-            </Link>
-          </div>
-          {live.map((f) => (
-            <LiveCard key={f.id} fixture={f} home={nameOf(f.h)} away={nameOf(f.a)} />
-          ))}
-        </section>
-      )}
-
-      {showTicket && (
-        <>
-          <h2 className="sh-sec">
-            {ticket && isTicketLive(ticket, now) && <i className="sh-live-dot" aria-hidden="true" />}
-            יום משחק
-          </h2>
-          {ticket ? (
-            <>
-              <MatchTicket fixture={ticket} home={nameOf(ticket.h)} away={nameOf(ticket.a)} />
-              {active && <CheckinButton fixtureId={ticket.id} done={checked} label={team.short} />}
-              {active && DONE_STATUSES.has(ticket.st) && (
-                <Link href={`/matches/${ticket.id}?tab=room#motm`} className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-line bg-surface font-bold">
-                  <Trophy className="size-4 text-warn" aria-hidden="true" />
-                  שחקן המשחק · דרג את השחקנים
-                </Link>
-              )}
-            </>
-          ) : (
-            <p className="sh-card text-sm text-muted">אין כרגע משחקים בלוח.</p>
-          )}
-        </>
-      )}
-
       {features.rides && (
         <Link href="/stand/trips" className="sh-card">
           <span className="sh-card-h">
