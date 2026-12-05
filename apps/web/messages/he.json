@@ -445,7 +445,8 @@
     "tabGame": "משחק",
     "tabLineup": "הרכב",
     "tabRoom": "חדר",
-    "matchViewAria": "תצוגת המשחק"
+    "matchViewAria": "תצוגת המשחק",
+    "lineupMissing": "ההרכב לא פורסם למשחק הזה."
   },
   "campaigns": {
     "kindAmuta": "עמותה רשומה",

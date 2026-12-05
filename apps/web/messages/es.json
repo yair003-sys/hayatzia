@@ -445,7 +445,8 @@
     "tabGame": "Partido",
     "tabLineup": "Alineación",
     "tabRoom": "Sala",
-    "matchViewAria": "Vista del partido"
+    "matchViewAria": "Vista del partido",
+    "lineupMissing": "No se publicó una alineación para este partido."
   },
   "campaigns": {
     "kindAmuta": "Organización registrada",

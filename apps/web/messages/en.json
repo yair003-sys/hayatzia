@@ -445,7 +445,8 @@
     "tabGame": "Match",
     "tabLineup": "Line-up",
     "tabRoom": "Room",
-    "matchViewAria": "Match view"
+    "matchViewAria": "Match view",
+    "lineupMissing": "No line-up was published for this match."
   },
   "campaigns": {
     "kindAmuta": "Registered nonprofit",

@@ -26,11 +26,12 @@ export function defaultSideKey(sides: PitchSide[]): PitchSide['key'] {
 }
 
 /** The "הרכב" tab: each club's starting XI on a half-pitch (goalkeeper at the bottom), a club switch, the bench below. */
-export function LineupPitch({ sides, events }: { sides: PitchSide[]; events?: FixtureEvent[] }) {
+export function LineupPitch({ sides, events, started = false }: { sides: PitchSide[]; events?: FixtureEvent[]; started?: boolean }) {
   const t = useTranslations('matches')
   // null until the fan picks: the default follows the data, so a line-up that arrives later is still opened.
   const [picked, setKey] = useState<PitchSide['key'] | null>(null)
-  if (sides.every((s) => !s.lu)) return <p className="lc-end">{t('notYet')}</p>
+  // Once the match is under way, "will be published before kick-off" is wrong — say it simply wasn't published.
+  if (sides.every((s) => !s.lu)) return <p className="lc-end">{t(started ? 'lineupMissing' : 'notYet')}</p>
   const key = picked ?? defaultSideKey(sides)
   const side = sides.find((s) => s.key === key) ?? sides[0]!
   return (
@@ -43,14 +44,14 @@ export function LineupPitch({ sides, events }: { sides: PitchSide[]; events?: Fi
           </button>
         ))}
       </div>
-      <SideLineup side={side} events={events} />
+      <SideLineup side={side} events={events} started={started} />
     </div>
   )
 }
 
-function SideLineup({ side: { team, lu }, events }: { side: PitchSide; events?: FixtureEvent[] }) {
+function SideLineup({ side: { team, lu }, events, started }: { side: PitchSide; events?: FixtureEvent[]; started?: boolean }) {
   const t = useTranslations('matches')
-  if (!lu || (lu.xi.length === 0 && lu.sub.length === 0)) return <p className="lc-end">{t('notYet')}</p>
+  if (!lu || (lu.xi.length === 0 && lu.sub.length === 0)) return <p className="lc-end">{t(started ? 'lineupMissing' : 'notYet')}</p>
   const spots = pitchSpots(lu.xi)
   const marks = events ? playerMarks(events, lu.team) : null
   const colours = { '--a': team.bg, '--b': team.ring, '--t': team.ring } as CSSProperties

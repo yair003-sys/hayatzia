@@ -59,6 +59,7 @@ async function Content({ id }: { id: number }) {
       match={
         <LineupPitch
           events={detail?.ev}
+          started={f.t * 1000 <= now || !(f.st === 'NS' || f.st === 'TBD')}
           sides={[
             { key: 'home', team: home, lu: lineupOf(f.h) },
             { key: 'away', team: away, lu: lineupOf(f.a) },

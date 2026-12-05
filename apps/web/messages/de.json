@@ -445,7 +445,8 @@
     "tabGame": "Spiel",
     "tabLineup": "Aufstellung",
     "tabRoom": "Raum",
-    "matchViewAria": "Spielansicht"
+    "matchViewAria": "Spielansicht",
+    "lineupMissing": "Für dieses Spiel wurde keine Aufstellung veröffentlicht."
   },
   "campaigns": {
     "kindAmuta": "Eingetragener Verein",

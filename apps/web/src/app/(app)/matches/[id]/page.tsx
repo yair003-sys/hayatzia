@@ -89,6 +89,7 @@ async function MatchContent({ id, tab: tabParam }: { id: number; tab: string | s
               <FanLineupSection fixture={f} home={home} away={away} />
             </Suspense>
             <LineupPitch
+              started={!notStarted}
               sides={[
                 { key: 'home', team: home, lu: lineupOf(f.h) },
                 { key: 'away', team: away, lu: lineupOf(f.a) },
