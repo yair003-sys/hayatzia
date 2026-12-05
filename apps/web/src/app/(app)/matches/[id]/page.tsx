@@ -51,7 +51,9 @@ async function MatchContent({ id, tab: tabParam }: { id: number; tab: string | s
   // The default tab depends on the room's clock (open → חדר), so this part is rendered per request.
   await connection()
   const tab = pickTab(tabParam, roomState(f.t, clock()))
-  const notStarted = f.st === 'NS' || f.st === 'TBD'
+  // "Not started" means both the status says so AND kick-off is still in the future — otherwise a match that is already
+  // being played (status lagging behind the clock, as demo/seeded fixtures do) wrongly reads "events appear when it starts".
+  const notStarted = (f.st === 'NS' || f.st === 'TBD') && f.t * 1000 > clock()
   const noEvents = notStarted
     ? 'האירועים יופיעו כאן כשהמשחק יתחיל.'
     : !detail
