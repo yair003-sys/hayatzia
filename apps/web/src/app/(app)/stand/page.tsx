@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import Link from 'next/link'
 import { getSessionProfile } from '@/features/profile/server/queries'
 import { getLeague } from '@/features/matches/server/queries'
 import { getFanCard, getMyPhotos } from '@/features/me/server/queries'
@@ -32,7 +33,22 @@ async function Home() {
     <>
       <DsHeader userId={s.userId} />
       <DsUserRow nick={s.nick} avatarUrl={photos.avatarUrl} team={team} points={card?.points ?? 0} birthday={s.birthdayToday} />
+      <section className="of-welcome" aria-labelledby="of-welcome-title">
+        <div className="of-welcome-content">
+          <span className="of-eyebrow">ONEFAN</span>
+          <h1 id="of-welcome-title">כל אוהדי הכדורגל.<br />במקום אחד.</h1>
+          <p>המשחקים, הקולות והרגעים של האוהדים.</p>
+          <Link href="/matches" className="of-welcome-cta">למרכז המשחקים</Link>
+        </div>
+      </section>
       <DsQuickActions />
+      <div className="home2">
+        <div className="h2-main">
+          <Suspense fallback={<div className="skeleton h-56 rounded-[22px]" aria-hidden="true" />}>
+            <NextMatchCard team={team} />
+          </Suspense>
+        </div>
+      </div>
       <main className="ds-home-main">
         <Suspense fallback={<div className="skeleton h-[150px] rounded-[18px]" aria-hidden="true" />}>
           <DsCampaignHero />
@@ -43,9 +59,6 @@ async function Home() {
       </main>
       <div className="home2">
         <main className="h2-main">
-          <Suspense fallback={<div className="skeleton h-56 rounded-[22px]" aria-hidden="true" />}>
-            <NextMatchCard team={team} />
-          </Suspense>
           <Suspense fallback={<div className="skeleton h-40 rounded-2xl" aria-hidden="true" />}>
             <WallPreview clubShort={team.short} />
           </Suspense>
