@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { Suspense } from 'react'
-import { Home, MessageSquare, Plus, Shield, Users, type LucideIcon } from 'lucide-react'
+import { Home, MessageSquare, Play, Shield, User, type LucideIcon } from 'lucide-react'
 import type { Route } from 'next'
 
 type Tab = { href: Route; labelKey: string; icon: LucideIcon; main?: boolean }
@@ -13,10 +13,10 @@ type Tab = { href: Route; labelKey: string; icon: LucideIcon; main?: boolean }
  *  community · profile. "Create" is the raised middle button and goes to the Square (where posts are made). */
 export const TABS: readonly Tab[] = [
   { href: '/stand', labelKey: 'home', icon: Home },
-  { href: '/inbox', labelKey: 'chat', icon: MessageSquare },
-  { href: '/square', labelKey: 'create', icon: Plus, main: true },
-  { href: '/stand/hub', labelKey: 'community', icon: Users },
-  { href: '/me', labelKey: 'profile', icon: Shield },
+  { href: '/stand/hub', labelKey: 'community', icon: Shield },
+  { href: '/square', labelKey: 'square', icon: Play, main: true },
+  { href: '/inbox', labelKey: 'inbox', icon: MessageSquare },
+  { href: '/me', labelKey: 'profile', icon: User },
 ]
 
 /** The home (/stand) matches only exactly, so its many sub-routes (/stand/wall, /stand/hub, …) don't all light it up;
