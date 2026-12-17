@@ -104,7 +104,7 @@ function Wordmark() {
   )
 }
 
-function Tour({ onSkip, onDone }: { onSkip: () => void; onDone: () => void }) {
+export function Tour({ onSkip, onDone }: { onSkip: () => void; onDone: () => void }) {
   const t = useTranslations('firstRun')
   const stageRef = useRef<HTMLDivElement>(null)
   const slideRefs = useRef<(HTMLElement | null)[]>([])

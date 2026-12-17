@@ -1,18 +1,14 @@
 'use client'
 
-import { useState } from 'react'
-import { ArrowLeft, ArrowRight, Crown } from 'lucide-react'
-import { GoogleSignIn } from '@/features/auth/components/google-sign-in'
-import { LegalLinks } from '@/features/legal/components/legal-links'
+import { Suspense, useRef, useState } from 'react'
+import { Crown } from 'lucide-react'
 import Link from 'next/link'
-
-/**
- * Premium pre-auth funnel (owner spec, 2026-11-29; shortened to 5 steps): welcome → account. Google only for now
- * (phone and Apple are deliberately out). Account comes before the club pick so nothing is lost across the Google
- * redirect; the club and profile are gathered afterwards (OnboardingFlow). When Supabase is not configured
- * (CI, plain local run) the account screen offers the "continue without an account" escape.
- */
-type Stage = 'welcome' | 'account'
+import { GoogleSignIn } from '@/features/auth/components/google-sign-in'
+import { DeletedNotice } from '@/features/account/components/deleted-notice'
+import { Tour } from '@/features/first-run/components/first-run-intro'
+import { LegalLinks } from '@/features/legal/components/legal-links'
+import { NOT_AFFILIATED } from '@/lib/legal'
+import './tunnel.css'
 
 function Crownmark({ size = 40 }: { size?: number }) {
   return (
@@ -38,56 +34,42 @@ export function OnbProgress({ step }: { step: number }) {
 }
 
 export function WelcomeFlow({ enabled }: { enabled: boolean }) {
-  const [stage, setStage] = useState<Stage>('welcome')
-
+  const intro = useRef<HTMLDialogElement>(null)
+  const [tour, setTour] = useState(false)
+  const close = () => intro.current?.close()
   return (
-    <div className="onb" data-photo="true" dir="rtl">
-      <div className="onb-bg" aria-hidden="true" />
-      <div className="onb-frame">
-        {stage === 'welcome' ? (
-          <section className="onb-screen" key="welcome" aria-label="ברוכים הבאים">
-            <div className="onb-grow" />
-            <Crownmark />
-            <p className="onb-tag">הבית של האוהדים</p>
-            <p className="onb-sub" style={{ textAlign: 'center', maxWidth: 300, marginInline: 'auto' }}>
-              כאן הכדורגל לא נגמר בשריקת הסיום.
-            </p>
-            <div className="onb-grow" />
-            <button type="button" className="onb-btn" onClick={() => setStage('account')}>
-              בואו נתחיל <ArrowLeft size={18} aria-hidden="true" />
-            </button>
-            <button type="button" className="onb-link" style={{ marginTop: 12 }} onClick={() => setStage('account')}>
-              כבר יש לך חשבון? <b>התחבר</b>
-            </button>
-          </section>
-        ) : (
-          <section className="onb-screen" key="account" aria-label="יצירת חשבון">
-            <button type="button" className="onb-back" onClick={() => setStage('welcome')}>
-              <ArrowRight size={16} aria-hidden="true" /> חזרה
-            </button>
-            <OnbProgress step={1} />
-            <div className="onb-grow" />
-            <Crownmark size={30} />
-            <h1 className="onb-title" style={{ marginTop: 18, textAlign: 'center' }}>
-              יצירת חשבון
-            </h1>
-            <p className="onb-sub" style={{ textAlign: 'center' }}>
-              הצטרף לקהילת האוהדים שלך.
-            </p>
-            <div className="onb-auth" style={{ marginTop: 24 }}>
-              {enabled ? (
-                <GoogleSignIn />
-              ) : (
-                <Link href="/stand" className="onb-btn" style={{ textDecoration: 'none' }}>
-                  המשך בלי חשבון
-                </Link>
-              )}
-            </div>
-            <div className="onb-grow" />
-            <LegalLinks className="onb-legal" />
-          </section>
+    <main className="of-entry" dir="rtl">
+      <section className="of-gate" aria-labelledby="entry-heading">
+        <div className="of-scene" aria-hidden="true" />
+        <header><Crownmark size={22} /></header>
+        <div className="of-copy">
+          <Suspense fallback={null}><DeletedNotice /></Suspense>
+          <h1 id="entry-heading">הדרך ליציע<span>מתחילה כאן.</span></h1>
+          <p>משחקים, סרטונים והקהילה של הקבוצה שלך.</p>
+          {enabled ? (
+            <GoogleSignIn />
+          ) : (
+            <Link href="/stand" className="su-btn su-btn-google">המשך בלי חשבון</Link>
+          )}
+          {enabled && <small>כניסה והרשמה</small>}
+          <button className="of-tour-link" type="button" onClick={() => {
+            setTour(true)
+            intro.current?.showModal()
+          }}>סיור היכרות</button>
+          <LegalLinks />
+          <footer>{NOT_AFFILIATED}</footer>
+        </div>
+      </section>
+      <dialog ref={intro} className="of-tour" aria-label="סיור היכרות" onClose={() => setTour(false)}>
+        {tour && (
+          <div className="fr-root">
+            <div className="fr-bg" aria-hidden="true" />
+            <section className="fr-screen fr-tour" data-on="true">
+              <Tour onSkip={close} onDone={close} />
+            </section>
+          </div>
         )}
-      </div>
-    </div>
+      </dialog>
+    </main>
   )
 }
