@@ -2163,3 +2163,15 @@ body:has(.chat-dock) .app-main, .app-main :has(.chat-dock) { display: flex; flex
 .ds-reel-ph { background: var(--ds-grad-icon); }
 .ds-reel-g { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / 0.65), transparent 55%); }
 .ds-reel-views { position: absolute; bottom: 8px; inset-inline-end: 8px; display: inline-flex; align-items: center; gap: 4px; color: #fff; font-size: 12px; font-weight: 700; }
+
+/* OneFan home preview — isolated stadium hero, readable in either theme. */
+@layer components {
+  .of-welcome { position: relative; isolation: isolate; overflow: hidden; border-radius: 22px; min-height: 220px; margin: 12px 0; display: flex; align-items: flex-end; color: #fff; background: #15101f url('/home/stadium.webp') center 42% / cover no-repeat; border: 1px solid rgb(160 32 240 / .28); }
+  .of-welcome::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #0b0912 0%, rgb(11 9 18 / .84) 38%, rgb(30 12 55 / .15) 100%); }
+  .of-welcome-content { padding: 24px 20px; width: 100%; }
+  .of-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .16em; color: #d8a9ff; }
+  .of-welcome h1 { font-size: clamp(26px, 6vw, 34px); line-height: 1.13; font-weight: 800; margin: 8px 0; }
+  .of-welcome p { font-size: 13px; color: #e1d9ec; margin: 0 0 16px; }
+  .of-welcome-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 12px; background: #7924bd; color: white; font-weight: 700; font-size: 14px; }
+  .of-welcome-cta:hover { background: #8b32d0; }
+}
